@@ -6,7 +6,7 @@
 <title>Steve Park | Game Server / Backend Developer Portfolio</title>
 <meta name="description" content="Portfolio of Steve Park (Park Sang Ouk), a game server and backend developer who built and ran live servers for five mobile games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="style.css?v=20261015c">
+<link rel="stylesheet" href="style.css?v=20261122f">
 <script>
   (() => {
     const storageKey = 'portfolio_analytics_opt_out';
@@ -73,7 +73,7 @@
         <span class="sep" aria-hidden="true"></span>
         <span>4 years, 5 live mobile games</span>
       </div>
-      <h1>Building stability<br>where no one<br>sees it.</h1>
+      <h1>Building stability where no one sees it.</h1>
       <p class="hero-intro">I ran mobile game servers live across Korea, Japan, Taiwan, and English-speaking regions, and fixed login bottlenecks, slow ranking queries, and payment errors by tracing them to the root cause and reworking the structure.</p>
       <div class="hero-actions">
         <a href="#highlights" class="btn-primary">See highlight projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
@@ -108,7 +108,7 @@
   <div class="wrap intro-grid">
     <div>
       <div class="section-label">About</div>
-      <h2 class="section-title">I fix the structure,<br>not the symptom.</h2>
+      <h2 class="section-title">I fix the structure, not the symptom.</h2>
     </div>
     <div class="intro-body">
       <p>Over 4 years as a game server and backend developer, I've built hands-on experience that spans far beyond maintenance and new features, covering performance optimization, operational infrastructure, and real-time server design. Directly responsible for live services running across Korea, Japan, Taiwan, and English-speaking regions, I've tracked down and resolved issues that cut straight to the heart of stability and performance: eliminating login bottlenecks, migrating ranking systems to Redis, building a chat server from the ground up, stabilizing payments, and executing DB migrations.</p>
@@ -183,7 +183,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">Career (4 years 5 months total)</div>
-        <h2 class="section-title">From business systems<br>to live game servers</h2>
+        <h2 class="section-title">From business systems to live game servers</h2>
       </div>
       <p class="section-desc">Started in SI web backend work and moved to game servers, covering the full cycle from requirements and design to implementation, testing, and live incident response.</p>
     </div>
@@ -221,7 +221,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">Results</div>
-        <h2 class="section-title">Not "faster,"<br>but proven in numbers</h2>
+        <h2 class="section-title">Not "faster," but proven in numbers</h2>
       </div>
       <p class="section-desc">I prioritized the delays players actually felt and the risks the operations team carried, and fixed the structure rather than the symptom.</p>
     </div>
@@ -253,7 +253,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">SKYWALK 2024.01 – 2026.02 (2 years 2 months)</div>
-        <h2 class="section-title">Games on stage,<br>servers backstage</h2>
+        <h2 class="section-title">Games on stage, servers backstage</h2>
       </div>
       <p class="section-desc">What players see is the game. What I owned is the server running underneath it, without stopping. I built and ran live operations for five games.</p>
     </div>
@@ -322,7 +322,7 @@
     <div class="case">
       <div>
         <div class="section-label">Case study / CocoMine</div>
-        <h2 class="case-title">Bottlenecks that grew<br>with concurrency,<br>solved in the structure.</h2>
+        <h2 class="case-title">Bottlenecks that grew with concurrency, solved in the structure.</h2>
         <dl class="case-steps">
           <div class="case-step"><dt>Problem</dt><dd>Locks on every login API forced all users' requests into a single line, so waits grew whenever traffic spiked.</dd></div>
           <div class="case-step"><dt>Fix</dt><dd>Reduced contention around the request-wide locks and split independent work to run in parallel. Also expanded the DB connection pool and added missing indexes.</dd></div>
@@ -348,16 +348,16 @@
     <div class="section-head">
       <div>
         <div class="section-label">Highlight projects</div>
-        <h2 class="section-title">Five projects where I<br>followed the problem through</h2>
+        <h2 class="section-title">Five projects where I followed the problem through</h2>
       </div>
       <p class="section-desc">Each project is laid out as situation, task, how I solved it, and result. Where the structure changed, a diagram shows how. Select a title to collapse a project.</p>
     </div>
 
-    <article class="deep" id="deep-cocomine">
-      <header class="deep-head" tabindex="0" data-toggle>
+    <article class="deep collapsed" id="deep-cocomine">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">01</span>
         <div>
-          <h3 class="deep-title">CocoMine</h3>
+          <h3 class="deep-title">CocoMine <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">SKYWALK, 2024.12 – 2026.02 (1 year 3 months)</p>
           <p class="deep-context">Cozy life simulation SNS, 10K+ users, peak CCU 500–1,000</p>
           <p class="deep-team"><b>Team and role</b>Server content developer in a team of 2 server, 5 client, and 1 UI developers. After the other server developer left mid-project, I owned the server alone. Key technical decisions such as channel distribution and scale-out were reviewed with the CTO before being applied.</p>
@@ -475,10 +475,10 @@
     </article>
 
     <article class="deep collapsed" id="deep-myhome">
-      <header class="deep-head" tabindex="0" data-toggle>
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">02</span>
         <div>
-          <h3 class="deep-title">Welcome to My Home</h3>
+          <h3 class="deep-title">Welcome to My Home <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">SKYWALK, 2024.01 – 2026.02 (2 years 2 months)</p>
           <p class="deep-context">Lifestyle simulation SNG, KR/JP/TW/EN 4 regions, 200K+ users, CCU 200–2,000</p>
           <div class="tags"><span>Java</span><span>MySQL</span><span>BigQuery</span><span>AWS</span><span>Looker Studio</span></div>
@@ -556,10 +556,10 @@
     </article>
 
     <article class="deep collapsed" id="deep-chungbuk">
-      <header class="deep-head" tabindex="0" data-toggle>
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">03</span>
         <div>
-          <h3 class="deep-title">Chungcheongbuk-do Education Office HR System</h3>
+          <h3 class="deep-title">Chungcheongbuk-do Education Office HR System <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">UXIS, 2021.12 – 2022.07 (8 months)</p>
           <p class="deep-context">HR administration system for education office staff, about 6,400–10,000 employees</p>
           <div class="tags"><span>Java</span><span>Nexacro</span><span>MySQL</span><span>eGovFramework</span><span>Spring</span></div>
@@ -626,40 +626,16 @@
     </article>
 
     <article class="deep collapsed" id="deep-cpp">
-      <header class="deep-head" tabindex="0" data-toggle>
-        <span class="deep-num">04</span>
-        <div>
-          <h3 class="deep-title">C++ Network Game Server Learning Project</h3>
-          <p class="deep-meta">Personal project, 2026.07 – present (5 months as of 2026.11)</p>
-          <p class="deep-context">Builds connection handling step by step from v1 to v6 and reproduces the behavior of each architecture in a GUI</p>
-          <div class="tags"><span>C++20</span><span>CMake</span><span>Linux</span><span>Windows</span><span>epoll</span><span>IOCP</span><span>Docker</span></div>
-          <a href="https://github.com/1sanguk/CPP_Server" target="_blank" rel="noopener" class="proj-github">GitHub</a>
-        </div>
-        <span class="deep-chevron chev" aria-hidden="true"></span>
-      </header>
-      <div class="deep-kpis">
-        <div class="stat-pair"><span class="stat-name">Linux server</span><span class="stat-value"><strong>28,000 concurrent connections</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">Messages processed</span><span class="stat-value"><strong>560,000</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">Windows IOCP sustained</span><span class="stat-value"><strong>12,000 connections, 120,000 messages</strong></span></div>
-      </div>
-      <div class="deep-grid">
-        <div class="deep-main">
-          <section class="deep-block">
-            <h4>Goal</h4>
-            <ul class="duty">
-              <li>Build connection handling, network I/O, and multithreading for a C++ game server by hand to strengthen server fundamentals</li>
-              <li>Implement the same feature in several architectures and test them under the same conditions to see where each one hits its limit</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>How I found each limit</h4>
-            <ul class="duty">
-              <li>I implemented the same Echo behavior in v1 through v6 and ran repeated connection, large-transfer, and shutdown tests from one tool to compare where each architecture stopped scaling</li>
-              <li>When Linux and Windows numbers differed, I did not treat them as an immediate performance ranking; I checked build type, connection pattern, backlog, pending AcceptEx, and the client's ephemeral-port range</li>
-            </ul>
-          </section>
-
-          <figure class="diagram">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">04</span><div>
+        <h3 class="deep-title">C++ Network Game Server Learning Project <span class="deep-toggle-label">View details</span></h3><p class="deep-meta">Personal project, 2026.07 – present (5 months as of 2026.11)</p><p class="deep-context">Progresses from connection handling in v1–v6 to IOCP chat in v7 and a 20Hz game loop with grid AOI in v8</p>
+        <p class="deep-team"><b>What is AOI?</b>AOI (Area of Interest) is the nearby information a player needs. Even with 4,000 connected players, someone with only 30 nearby needs updates for those 30. In v8, this means the current grid cell and its eight neighbors (3×3): players appear when they enter and disappear when they leave. The range follows grid cells rather than the screen or walls, so crowded areas still generate more updates.</p>
+        <div class="tags"><span>C++20</span><span>CMake</span><span>Linux</span><span>Windows</span><span>epoll</span><span>IOCP</span><span>20Hz</span><span>AOI</span><span>Qt</span></div>
+        <a href="https://github.com/1sanguk/CPP_Server" target="_blank" rel="noopener" class="proj-github">GitHub</a></div><span class="deep-chevron chev" aria-hidden="true"></span></header>
+      <div class="deep-kpis"><div class="stat-pair"><span class="stat-name">v8 · 20Hz movement and visibility</span><span class="stat-value"><strong>2,000 clients</strong></span></div><div class="stat-pair"><span class="stat-name">v8 · mean tick, 2,000 clients (3 runs)</span><span class="stat-value"><strong>13.2–14.5ms</strong></span></div><div class="stat-pair"><span class="stat-name">500 clients · AOI send-volume reduction</span><span class="stat-value"><strong>about 91%</strong></span></div></div>
+      <div class="deep-grid no-side"><div class="deep-main">
+<section class="deep-block"><h4>Goal</h4><ul class="duty"><li>Build C++ networking and multithreading fundamentals, then implement tick-based movement and nearby-player synchronization.</li><li>Evaluate Echo connections, chat deliveries, and game tick time with metrics appropriate to each workload.</li></ul></section>
+<section class="deep-block"><h4>How I found each limit</h4><ul class="duty"><li>Compared connection, transfer, and shutdown behavior with the same Echo feature in v1–v6, then separated IOCP completion handling from chat logic in v7.</li><li>The first v8 implementation recorded an 86ms mean tick at 2,000 players, exceeding the 50ms budget. I split timing into input, movement, visibility collection, encoding, and sending to locate the bottleneck. The current implementation was rebuilt and rechecked with 500–4,000 clients and varied overload conditions on 2026-11-22, separating final-state agreement after stopping from tick-deadline compliance.</li></ul></section>
+<figure class="diagram">
             <figcaption>Server architecture by version</figcaption>
             <table class="vtable">
               <thead><tr><th>Version</th><th>Architecture</th><th>Key point</th></tr></thead>
@@ -670,22 +646,22 @@
                 <tr><td>v4</td><td>Linux epoll Reactor</td><td>Event-driven handling of many connections</td></tr>
                 <tr><td>v5</td><td>epoll + worker pool</td><td>Separates network I/O from application work</td></tr>
                 <tr><td>v6</td><td>Windows IOCP async server</td><td>Asynchronous handling with AcceptEx and completion notifications</td></tr>
-              </tbody>
+              <tr><td>v7</td><td>IOCP + game logic queue</td><td>Packet assembly, one logic thread, and chat broadcast</td></tr><tr><td>v8</td><td>20Hz tick + grid AOI</td><td>Server-authoritative movement and nearby 3×3-cell updates</td></tr></tbody>
             </table>
           </figure>
-
-          <section class="deep-block">
-            <h4>How I solved it</h4>
-            <ol class="steps">
-              <li><b>Fix each version's limit in the next one</b><p>Started from a server that handles one client at a time, then built thread-per-connection, a reusable thread pool, Linux epoll, and Windows IOCP. Learned how to use threads efficiently as connections grow and how to separate network I/O from application work.</p></li>
-              <li><b>Reliable transfer and shutdown</b><p>Handled partial sends by continuing the remaining data, and used send queues so one user's messages never change order. Implemented a shutdown order for work and threads so the server stops safely even with open connections, and verified pending I/O draining.</p></li>
-              <li><b>Automated checks</b><p>Automated repeated connect/disconnect and server shutdown tests, and checked for memory errors.</p></li>
-              <li><b>Cross-platform GUI for comparing architectures</b><p>One screen controls version selection and launch, up to 200 client connections, individual, delayed, and repeated sends, and Echo response aggregation. It detects the versions and Native/Docker modes the host OS supports, and builds missing binaries with CMake.</p></li>
-            </ol>
-          </section>
-
-          <figure class="diagram">
-            <figcaption>Load test results</figcaption>
+<section class="deep-block"><h4>How I solved it</h4><ol class="steps"><li><b>Separate IOCP from game logic</b><p>v7 assembles length-prefixed packets from the TCP stream and passes them through a bounded job queue to one logic thread. Queue watermarks pause further WSARecv calls; per-session send limits and asynchronous logging isolate overload.</p></li><li><b>20Hz ticks and server-authoritative movement</b><p>v8 batches input every 50ms, keeps the latest velocity, and computes positions on the server. Late ticks are skipped with dt adjusted for elapsed periods. Input sequence acknowledgements prepare for reconciliation, and tick-based input expiry, configured to 500ms, stops movement if updates cease.</p></li><li><b>Synchronize only nearby cells</b><p>Grid AOI covers the current cell and eight neighbors. Crossing a cell boundary records symmetric spawn/despawn changes and cancels enter/leave pairs within one tick. Output is ordered as self state, despawn, spawn, and movement.</p></li><li><b>Reduce measured send and collection costs</b><p>Send posting moves from the tick thread to worker batches. WSABUF scatter-gather and explicit buffer lifetime management reduce copying. Cell movement lists and observer buffers are reused, and remote coordinates use 16 bits. AOI on/off traffic was remeasured under the same 500-client workload.</p></li><li><b>Inspect behavior in the GUI and an independent verifier</b><p>The GUI compares v1–v8 and adds a v8 minimap, movement, and chat. A separate correctness run reconstructs visibility, coordinates, and input acknowledgements from packets received by 2,000 clients.</p></li></ol></section>
+<details class="measurement-details" id="cpp-v8-measurements"><summary>View v8 measurements and conditions</summary>
+<figure class="diagram"><figcaption>v8 load-test reproduction · 2026-11-22</figcaption><table class="vtable v8-benchmark"><thead><tr><th>Clients / AOI</th><th>Tick mean · 3 runs</th><th>Tick max</th><th>Bytes / tick</th></tr></thead><tbody><tr><td>500 / AOI on</td><td data-label="Tick mean · 3 runs">1.4–1.6ms</td><td data-label="Tick max">5.1ms</td><td data-label="Bytes / tick">167 KiB</td></tr><tr><td>1,000 / AOI on</td><td data-label="Tick mean · 3 runs">4.6–4.8ms</td><td data-label="Tick max">12.4ms</td><td data-label="Bytes / tick">642 KiB</td></tr><tr><td>2,000 / AOI on</td><td data-label="Tick mean · 3 runs">13.2–14.5ms</td><td data-label="Tick max">25.2ms</td><td data-label="Bytes / tick">2526 KiB</td></tr><tr><td>500 / AOI off</td><td data-label="Tick mean · 3 runs">2.9–3.2ms</td><td data-label="Tick max">7.2ms</td><td data-label="Bytes / tick">1958 KiB</td></tr><tr><td>1,000 / AOI off</td><td data-label="Tick mean · 3 runs">10.6–11.7ms</td><td data-label="Tick max">23.1ms</td><td data-label="Bytes / tick">7824 KiB</td></tr></tbody></table><p class="note">Windows 11, Ryzen 7 7800X3D (8 cores / 16 threads), MSVC Release. Server and 8-thread C++ bot ran on one PC. World 1000×1000; cell 100 (AOI on) or 1000 (off); 20Hz; 2 movement inputs/s; 15s × 3 runs per condition. Input expiry was disabled for the baseline; the default 500ms timeout was checked separately with 2,000 clients at 10 inputs/s in 2 runs. Means average 1s reporting windows; maxima are observed within stable windows. Tick time measures server-loop processing, not client round-trip latency.</p></figure>
+</details>
+<section class="deep-block" id="cpp-load-lessons"><h4>What different workloads taught me</h4><ol class="steps">
+<li><b>Check admission and real-time behavior separately</b><p>All 4,000 clients entered in burst and paced admission tests, yet the movement workload averaged 57.8–66.7ms per tick, exceeding 50ms. Expanding the world reduced the mean to 34.1–41.0ms but still produced late ticks. Admission, final-state agreement after stopping, and tick deadlines need separate criteria.</p></li>
+<li><b>AOI depends on the number of nearby observers</b><p>The same 1,000 clients generated about 9.0× the traffic when initially spawned within radius 10. Cell population, observer counts, and time spent collecting, encoding, and sending updates mattered alongside total connections.</p></li>
+<li><b>Verify an overload policy for each kind of data</b><p>At queue watermarks 64/16, 20,000 movement inputs triggered 39 receive pauses with no rejected jobs. The default chat cap discarded 996 of 1,000 messages. In a separate test with the chat cap relaxed, only the non-reading session hit the 4MiB send limit and disconnected; a healthy client continued receiving messages.</p></li>
+<li><b>Test both frequent input and missing input</b><p>At 20 inputs/s from 2,000 clients, mean tick time was 14.9–17.1ms. I also stopped input from 100 clients: all stopped automatically while preserving their last input acknowledgement.</p></li>
+<li><b>Keep short-run evidence within its limits</b><p>A 60s run with 2,000 clients averaged 14.5ms and peaked at 26.4ms, with no late ticks and a passing final-state check after stopping. That is a one-minute check; real-network, longer-duration, and separate-load-host tests remain follow-up work.</p></li></ol></section>
+<details class="measurement-details" id="cpp-echo-measurements"><summary>View earlier Echo measurements</summary>
+<figure class="diagram">
+            <figcaption>Earlier Echo server measurements</figcaption>
             <table class="vtable">
               <thead><tr><th>Environment</th><th>Condition</th><th>Result</th></tr></thead>
               <tbody>
@@ -697,32 +673,18 @@
                 <tr><td>All</td><td>4 MiB split transfer</td><td>Full content delivered correctly across multiple writes</td></tr>
               </tbody>
             </table>
-            <p class="note">Every test completed pending I/O draining and exited with code 0. Because 12,000 is affected by the Windows dynamic port range, it was not treated as the server's absolute limit. Console output was redirected to NUL during measurement so heavy logging could not block the stdout pipe.</p>
+            <p class="note">These are earlier Echo-server records, not rerun on 2026-11-22. Echo and v8 movement/AOI synchronization have different workloads and metrics; connection counts are not a performance ranking.</p>
           </figure>
-
-          <section class="deep-block">
-            <h4>Result</h4>
-            <ul class="duty">
-              <li>Load tests exposed work piling up on network-processing threads, defining the next optimization target</li>
-              <li>Built a lab that detects supported modes on macOS, Linux, and Windows and reproduces each architecture in one UI</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>Trade-offs and follow-up</h4>
-            <ul class="duty">
-              <li>I documented the test environment and client port limits instead of presenting 12,000 and 28,000 connections as absolute server limits</li>
-              <li>Load tests exposed work accumulating on the network thread; the next step is to measure and separate network I/O load from the actual work queue more precisely</li>
-            </ul>
-          </section>
-        </div>
-        <aside class="deep-side"><img src="images/server-architecture-lab.png" alt="Server architecture comparison GUI" loading="lazy"></aside>
-      </div>
+</details>
+<section class="deep-block"><h4>Result</h4><ul class="duty"><li>2,000 clients with 20Hz movement/AOI synchronization: 13.2–14.5ms mean tick and 25.2ms observed maximum across three 15s runs.</li><li>At 500 clients, AOI reduced bytes per tick by about 91%. All 17 C++ bot runs and an independent 2,000-client Python check reported zero missing/extra entities, position mismatches, and acknowledgement mismatches in the final-state check after stopping.</li><li>Every load run drained pending I/O and exited with code 0.</li></ul></section>
+<section class="deep-block"><h4>Trade-offs and follow-up</h4><ul class="duty"><li>These short same-PC loopback runs do not establish a production concurrency limit or internet latency. Crowded spawns and a one-minute run were additionally checked; longer runs, a separate load host, and real-network delay/loss remain follow-up checks.</li><li>v8 is Windows IOCP only. Unity client integration is being prepared; the server acknowledges input sequences, while client prediction/reconciliation, login, and persistence are later stages.</li></ul></section>
+      </div></div>
     </article>
     <article class="deep collapsed" id="deep-dameokja">
-      <header class="deep-head" tabindex="0" data-toggle>
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">05</span>
         <div>
-          <h3 class="deep-title">Dameokja</h3>
+          <h3 class="deep-title">Dameokja <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">Kakao Tech Bootcamp team project, 2026.08 – present (4 months as of 2026.11)</p>
           <p class="deep-context">A service that records fridge inventory from receipt or food photos and recommends dishes you can cook with what you have</p>
           <p class="deep-team"><b>Team and role</b>I own AI in a team of 5 (2 backend, 1 frontend, 1 AI, 1 cloud). I designed and built the photo recognition AI, designed the recipe recommendation AI, and wrote all 8 AI design documents, each of which was approved. CI/CD was set up by the cloud teammate.</p>
@@ -819,7 +781,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">Incident response</div>
-        <h2 class="section-title">Live issues I handled,<br>through to prevention</h2>
+        <h2 class="section-title">Live issues I handled, through to prevention</h2>
       </div>
       <p class="section-desc">Real outages and data problems from live services, laid out as cause, fix, and prevention.</p>
     </div>
@@ -1302,27 +1264,8 @@
       </div>
       <div class="proj-item">
         <div class="proj-title" role="button" tabindex="0" data-toggle>C++ Network Game Server Learning Project <span class="pdate">2026.07 – present (5 months as of 2026.11)</span></div>
-        <span class="proj-chevron chev" aria-hidden="true"></span>
-        <p class="proj-genre">A step-by-step server architecture lab that compares connection handling from v1 through v6 in one GUI</p>
-        <a href="https://github.com/1sanguk/CPP_Server" target="_blank" rel="noopener" class="proj-github">GitHub</a>
-        <ul class="duty">
-          <li>Progressed from a single-client server to multi-client, thread-pool, Linux epoll, and Windows IOCP implementations</li>
-          <li>Implemented partial sends, message ordering, safe connection teardown, and graceful server shutdown</li>
-          <li>Unified server launch and multi-client real-time, delayed, and repeated messaging in one GUI</li>
-          <li>Processed 28,000 concurrent connections and 560,000 messages on Linux; processed 2,000 burst connections and sustained 12,000 connections with 120,000 messages on Windows IOCP</li>
-        </ul>
-        <div class="tags"><span>C++20</span></div>
-        <div class="proj-detail"><div class="proj-detail-inner">
-          <div class="proj-detail-text">
-            <ul class="duty-detail">
-              <li><b>Expanded connection handling step by step</b><span class="detail-sub">Started with a server that handles one client at a time, then implemented thread-per-connection, reusable thread pools, Linux epoll, and Windows IOCP. Each version addresses a limitation found in the previous one.</span></li>
-              <li><b>Handled data transfer and shutdown safely</b><span class="detail-sub">Added partial-send handling and per-client send queues to preserve message order when large payloads cannot be sent in one write. Also defined a safe shutdown sequence for active work and threads.</span></li>
-              <li><b>Verified results with load tests and automated checks</b><span class="detail-sub">The Linux server processed all 560,000 messages with 28,000 concurrent connections inside a Docker network. At 30,000 attempted connections, the client-side ephemeral port range was exhausted first; all messages from the 28,231 established clients were processed. The Windows IOCP Debug build completed 20,000/20,000 Echo responses at 2,000 burst connections and maintained 12,000 connections while completing 120,000/120,000 Echo responses when connection concurrency was limited to 64. From 2,500 burst connections, backlog 128 and 16 pending AcceptEx calls could not absorb the full spike, causing some refusals. Every test completed pending I/O draining and exited with code 0. Console output was redirected to NUL during measurement to prevent stdout from becoming the bottleneck.</span></li>
-              <li><b>Built a cross-platform GUI for comparing server designs</b><span class="detail-sub">The GUI launches any server version, connects up to 200 clients for interactive testing, sends individual, delayed, or repeated messages, and aggregates Echo responses. It detects which versions can run on the host OS, selects Native or Docker execution, and builds missing binaries with CMake.</span></li>
-            </ul>
-          </div>
-          <img src="images/server-architecture-lab.png" alt="MMO Server Architecture Lab GUI" class="proj-image" loading="lazy">
-        </div></div>
+        <span class="proj-chevron chev" aria-hidden="true"></span><p class="proj-genre">A C++ server lab progressing through v1–v8: Echo, IOCP chat, 20Hz ticks, and grid AOI</p>
+        <a href="https://github.com/1sanguk/CPP_Server" target="_blank" rel="noopener" class="proj-github">GitHub</a><ul class="duty"><li>v7 adds packet assembly, a game logic queue, and chat broadcast; v8 adds authoritative movement and nearby 3×3-cell synchronization.</li><li>Reproduced on 2026-11-22: 13.2–14.5ms mean tick and 25.2ms observed maximum at 2,000 clients (15s × 3 runs).</li><li>AOI reduced traffic by about 91% at 500 clients; an independent 2,000-client packet check found zero visibility, position, or acknowledgement mismatches in the final state after stopping.</li></ul><div class="tags"><span>C++20</span><span>IOCP</span><span>20Hz</span><span>AOI</span><span>Qt</span></div><div class="proj-detail"><div class="proj-detail-inner"><div class="proj-detail-text"><ul class="duty-detail"><li><b>Progressive architecture and overload control</b><span class="detail-sub">Expanded from one blocking connection through thread pools, Linux epoll, and Windows IOCP, then added packet assembly, a bounded job queue, and one game logic thread. Receive backpressure and per-session send limits isolate overload.</span></li><li><b>Ticks, AOI, and sending costs</b><span class="detail-sub">Batches input and world updates at 20Hz and sends state only to neighboring 3×3 cells. Worker-batched send posting, scatter-gather, reusable collection buffers, and 16-bit coordinates reduce costs.</span></li><li><b>Reproduction and correctness checks</b><span class="detail-sub">Windows 11, Ryzen 7 7800X3D, MSVC Release; server and bot on one PC. Tested 500–2,000 clients and AOI-off conditions for 15s × 3 runs, plus 2 runs with the default 500ms input timeout. An independent Python verifier checked visibility, coordinates, and input acknowledgements for 2,000 clients. </span></li><li><b>Architecture comparison GUI</b><span class="detail-sub">Selects v1–v8 to compare behavior: Echo response aggregation in v1–v6, chat broadcasting in v7, and a minimap, movement, and proximity chat in v8.</span></li><li><b>Limits and overload policies under different workloads</b><span class="detail-sub">In 22 additional runs across 9 scenario types, clustered spawns generated about 9.0× the traffic at the same 1,000 clients. At 4,000, admission and final-state checks after stopping passed while tick deadlines failed. Verified receive backpressure for movement bursts, chat dropping, and slow-reader isolation. <a href="#cpp-load-lessons" class="game-detail-link">Lessons from the experiments</a></span></li></ul></div></div></div>
       </div>
 
       <div class="proj-item">
@@ -1402,7 +1345,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">AI workflow</div>
-        <h2 class="section-title">AI executes quickly;<br>I control it with gates</h2>
+        <h2 class="section-title">AI executes quickly; I control it with gates</h2>
       </div>
       <p class="section-desc">I actively delegate design, implementation, debugging, and testing to AI, but its output never goes straight in. I define scope, permissions, and acceptance criteria first, then approve only results that pass document-to-code analysis, automated tests, and performance targets. This control model is organized into technique, intent, and cognition across Dameokja, Giftie, and the C++ server.</p>
     </div>
@@ -1564,7 +1507,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">Education / training / certifications</div>
-        <h2 class="section-title">Education, training,<br>and certifications</h2>
+        <h2 class="section-title">Education, training, and certifications</h2>
       </div>
     </div>
     <div class="edu-grid">
@@ -1604,6 +1547,6 @@
 
 <button class="top-btn" id="topBtn" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top</button>
 
-<script src="script.js?v=20261015b"></script>
+<script src="script.js?v=20261122f"></script>
 </body>
 </html>

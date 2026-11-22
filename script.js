@@ -2,6 +2,105 @@ document.addEventListener("DOMContentLoaded", () => {
   const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (motionOK) document.documentElement.classList.add("fx");
 
+  const sectionLinks = Array.from(document.querySelectorAll(".mini-toc a"));
+  const languageLink = document.querySelector(".lang-switch");
+  const aliases = { top: "introduce", games: "highlights", case: "highlights" };
+  const targetFromHash = (hash) => {
+    try { return hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; }
+    catch { return null; }
+  };
+  const sectionOf = (target) => {
+    const id = target?.closest("body > section, body > header.hero")?.id;
+    return aliases[id] || id;
+  };
+  const expandTarget = (target) => {
+    target?.closest(".career-job")?.classList.remove("collapsed");
+    target?.closest(".proj-item")?.classList.add("open");
+    target?.closest(".deep")?.classList.remove("collapsed");
+    for (let parent = target; parent; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS") parent.open = true;
+    }
+    syncDeepLabels();
+  };
+  const syncDeepLabels = () => {
+    const korean = document.documentElement.lang === "ko";
+    document.querySelectorAll(".deep").forEach((card) => {
+      const open = !card.classList.contains("collapsed");
+      card.querySelector(".deep-head")?.setAttribute("aria-expanded", String(open));
+      const label = card.querySelector(".deep-toggle-label");
+      if (label) label.textContent = korean ? (open ? "접기" : "자세히 보기") : (open ? "Collapse" : "View details");
+    });
+  };
+  syncDeepLabels();
+  const showTarget = (target, focus = false) => {
+    expandTarget(target);
+    if (focus) {
+      const heading = target.querySelector("h1, h2, h3, h4, summary") || target;
+      if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+    target.scrollIntoView({ behavior: focus && motionOK ? "smooth" : "instant", block: "start" });
+  };
+
+  const revealLocation = () => {
+    const url = new URL(window.location.href);
+    const target = targetFromHash(url.hash) || document.getElementById(url.searchParams.get("page"));
+    if (url.searchParams.has("page")) {
+      url.searchParams.delete("page");
+      if (target) url.hash = target.id;
+      history.replaceState(history.state, "", url);
+    }
+    if (target) requestAnimationFrame(() => showTarget(target));
+  };
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+    const target = targetFromHash(link.hash);
+    if (!target) return;
+    event.preventDefault();
+    if (link.hash !== window.location.hash) history.pushState(null, "", link.hash);
+    showTarget(target, true);
+  });
+  window.addEventListener("hashchange", revealLocation);
+  revealLocation();
+
+  const sections = [...document.querySelectorAll("body > section")];
+  let activeSection;
+  let navigationFrame;
+  const updateNavigation = () => {
+    navigationFrame = null;
+    let id = "introduce";
+    const marker = Math.max(document.querySelector(".topnav").offsetHeight + 24, innerHeight * 0.3);
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= marker) id = sectionOf(section);
+    });
+    const currentTarget = targetFromHash(location.hash);
+    const languageUrl = new URL(languageLink.href);
+    languageUrl.search = location.search;
+    languageUrl.searchParams.delete("page");
+    languageUrl.hash = sectionOf(currentTarget) === id ? currentTarget.id : id;
+    languageLink.href = languageUrl.href;
+    if (activeSection === id) return;
+    activeSection = id;
+    sectionLinks.forEach((link) => {
+      const active = link.hash === `#${id}`;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    const selected = sectionLinks.find((link) => link.hash === `#${id}`);
+    if (selected) {
+      const list = selected.closest(".mini-toc");
+      list.scrollLeft = selected.offsetLeft - list.offsetLeft - 16;
+    }
+  };
+  window.addEventListener("scroll", () => {
+    if (navigationFrame == null) navigationFrame = requestAnimationFrame(updateNavigation);
+  }, { passive: true });
+  updateNavigation();
+
   // wrap the last line of each section title so the highlighter can sweep under it
   document.querySelectorAll(".section-title, .case-title").forEach((title) => {
     const brs = title.querySelectorAll("br");
@@ -52,26 +151,13 @@ document.addEventListener("DOMContentLoaded", () => {
     head.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
       head.closest(".deep").classList.toggle("collapsed");
+      syncDeepLabels();
     });
   });
 
   document.querySelectorAll(".career-job .job-head").forEach((head) => {
     head.addEventListener("click", () => {
       head.closest(".career-job").classList.toggle("collapsed");
-    });
-  });
-
-  document.querySelectorAll(".game-detail-link").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const target = document.querySelector(link.getAttribute("href"));
-      if (!target) return;
-
-      event.preventDefault();
-      target.closest(".career-job")?.classList.remove("collapsed");
-      target.closest(".proj-item")?.classList.add("open");
-      target.closest(".deep")?.classList.remove("collapsed");
-      history.replaceState(null, "", link.getAttribute("href"));
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
@@ -83,9 +169,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const nav = document.querySelector("nav.topnav");
-  const isMobile = () => window.matchMedia("(max-width: 640px)").matches;
-  let lastScrollY = window.scrollY;
-
   const topBtn = document.getElementById("topBtn");
   const progressBar = document.querySelector(".scroll-progress i");
 
@@ -94,17 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     () => {
       const currentY = window.scrollY;
 
-      if (!isMobile()) {
-        nav.classList.remove("nav-hidden");
-        lastScrollY = currentY;
-      } else {
-        if (currentY > lastScrollY && currentY > nav.offsetHeight) {
-          nav.classList.add("nav-hidden");
-        } else {
-          nav.classList.remove("nav-hidden");
-        }
-        lastScrollY = currentY;
-      }
+      nav.classList.remove("nav-hidden");
 
       if (topBtn) {
         topBtn.classList.toggle("visible", currentY > 300);
@@ -118,43 +191,15 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
-  const miniTocLinks = document.querySelectorAll(".mini-toc a");
-  if (miniTocLinks.length) {
-    const sections = Array.from(miniTocLinks)
-      .map((a) => document.querySelector(a.getAttribute("href")))
-      .filter(Boolean);
-
-    const intersecting = new Set();
-
-    const setActive = (id) => {
-      miniTocLinks.forEach((a) => {
-        a.classList.toggle("active", id !== null && a.getAttribute("href") === `#${id}`);
-      });
-    };
-
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            intersecting.add(entry.target.id);
-          } else {
-            intersecting.delete(entry.target.id);
-          }
-        });
-
-        if (intersecting.size === 0) {
-          setActive(null);
-          return;
-        }
-
-        const activeId = sections.find((sec) => intersecting.has(sec.id)).id;
-        setActive(activeId);
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-
-    sections.forEach((sec) => sectionObserver.observe(sec));
-  }
+  let printDetails = [];
+  window.addEventListener("beforeprint", () => {
+    printDetails = Array.from(document.querySelectorAll("details"), (detail) => [detail, detail.open]);
+    printDetails.forEach(([detail]) => { detail.open = true; });
+  });
+  window.addEventListener("afterprint", () => {
+    printDetails.forEach(([detail, open]) => { detail.open = open; });
+    printDetails = [];
+  });
 
   if (motionOK) {
     // diagrams animate once when they come into view

@@ -2831,3 +2831,61 @@ body {
     box-shadow: none;
   }
 }
+
+/* Keep benchmark metrics identifiable when mobile tables stack their cells. */
+@media (max-width: 640px) {
+  .v8-benchmark td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--faint);
+  }
+}
+
+@media print {
+  .deep.collapsed .deep-grid {
+    display: grid !important;
+  }
+
+  .deep.collapsed .deep-kpis {
+    display: flex !important;
+  }
+
+  .reveal .section-head,
+  .reveal .case {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Keep results visible while long project narratives remain optional. */
+.deep.collapsed .deep-kpis { display: flex; }
+.deep-toggle-label {
+  display: inline-block;
+  margin-left: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.measurement-details {
+  margin-top: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.measurement-details > summary {
+  padding: 1.125rem 1.25rem;
+  color: var(--accent-strong);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.measurement-details[open] > summary { border-bottom: 1px solid var(--line); }
+.measurement-details > .diagram { margin: 0; border-radius: 0; }
+.measurement-details + .deep-block,
+.measurement-details + .diagram { margin-top: 2.5rem; }
+@media print {
+  .deep-toggle-label { display: none; }
+  .measurement-details { break-inside: auto; }
+}

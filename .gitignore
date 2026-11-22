@@ -3,3 +3,16 @@ images/.DS_Store
 .DS_Store
 *.pdf
 tmp/
+/benchmarks/
+
+# Local editor settings and document build tools
+/.vscode/
+/generate-pdf.js
+/generate-pptx.js
+/package.json
+/package-lock.json
+
+# Local documents and backups
+/Steve_Park_Cover_Letter_EN.txt
+/*.pptx
+*.bak
