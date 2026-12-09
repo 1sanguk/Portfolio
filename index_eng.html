@@ -263,7 +263,7 @@
         <h3 class="game-name">CocoMine</h3>
         <p class="game-genre">Cozy life simulation SNS</p>
         <div class="game-work">
-          <span class="game-work-label">Backstage work</span>
+          <span class="game-work-label">What I did</span>
           <ul class="game-points"><li>Login locks: 30 s–3 min → 10–30 s</li><li>Redis ranking: 10–20 s → 1–2 s</li><li>Auto-scaling channel pool</li><li>New chat server</li></ul>
         </div>
         <p class="game-stack">Go / C# / MySQL / Redis</p>
@@ -274,7 +274,7 @@
         <h3 class="game-name">CocoMine Sanrio Characters</h3>
         <p class="game-genre">Metaverse community</p>
         <div class="game-work">
-          <span class="game-work-label">Backstage work</span>
+          <span class="game-work-label">What I did</span>
           <ul class="game-points"><li>Chat and plaza servers</li><li>ASP.NET Core admin</li><li>Per-thread session isolation</li><li>BigQuery statistics</li></ul>
         </div>
         <p class="game-stack">Go / C# / BigQuery</p>
@@ -285,7 +285,7 @@
         <h3 class="game-name">Welcome to My Home</h3>
         <p class="game-genre">Lifestyle SNG in 4 regions</p>
         <div class="game-work">
-          <span class="game-work-label">Backstage work</span>
+          <span class="game-work-label">What I did</span>
           <ul class="game-points"><li>Payment errors: 4–5/day → 1 per 1–2 wks</li><li>MySQL 5.7 to 8.0 migration</li><li>Looker Studio dashboard</li><li>4-region maintenance</li></ul>
         </div>
         <p class="game-stack">Java / MySQL / AWS</p>
@@ -296,7 +296,7 @@
         <h3 class="game-name">GirlGlobe</h3>
         <p class="game-genre">Fashion dress-up styling game</p>
         <div class="game-work">
-          <span class="game-work-label">Backstage work</span>
+          <span class="game-work-label">What I did</span>
           <ul class="game-points"><li>Item delivery: 10–20 s → 2–5 s</li><li>Admin stats and content tools</li><li>AWS infrastructure migrated to self-hosted Linux</li></ul>
         </div>
         <p class="game-stack">Python / MySQL / Linux / Nginx</p>
@@ -307,7 +307,7 @@
         <h3 class="game-name">Yumi's Cells</h3>
         <p class="game-genre">Match-3 puzzle</p>
         <div class="game-work">
-          <span class="game-work-label">Backstage work</span>
+          <span class="game-work-label">What I did</span>
           <ul class="game-points"><li>Currency flow statistics</li><li>DB column consolidation</li><li>AWS infrastructure migrated to self-hosted Linux</li></ul>
         </div>
         <p class="game-stack">PHP / MySQL / Linux / Nginx</p>
@@ -348,7 +348,7 @@
     <div class="section-head">
       <div>
         <div class="section-label">Highlight projects</div>
-        <h2 class="section-title">Five projects where I followed the problem through</h2>
+        <h2 class="section-title">Six projects where I followed the problem through</h2>
       </div>
       <p class="section-desc">Each project is laid out as situation, task, how I solved it, and result. Where the structure changed, a diagram shows how. Select a title to collapse a project.</p>
     </div>
@@ -550,14 +550,71 @@
               <li>Currency, token, and log dashboards moved incident visibility beyond the development team, while region-specific content and bug histories preserved the evidence for the next maintainer</li>
             </ul>
           </section>
+          <section class="deep-block" id="myhome-launch">
+            <h4>Live launch and operations · Nov–Dec 2026</h4>
+            <ul class="duty-detail">
+              <li><b>Launch traffic and recovery</b><span class="detail-sub">Concurrent users rose from about 100 to over 1,000 at launch, and game server CPU reached 99%. I added two game servers and verified that the load balancer and session service recognized them. I raised the session service heap from 256 MB to 2 GB to relieve GC pressure and restored login by restarting the social service during an approximately three-minute outage around an Aurora failover.</span></li>
+              <li><b>Operational automation and log retention</b><span class="detail-sub">I set up CPU, GC, database, and HTTP 5xx monitoring and routed 26 AWS alarms and events from RDS, disk monitoring, and other services to Google Chat. I standardized log backups across five servers and automated service stops, restarts, deployment checks, and weekday morning health reports.</span></li>
+              <li><b>Daily reset failure</b><span class="detail-sub">I traced the 5 a.m. daily reset failure to a database connection pool deadlock. The fix handled all 600 requests across three development runs with 200 simultaneous resets each. Production deployment was pending at the time of the report.</span></li>
+              <li><b>iOS payment retries and refund reconciliation</b><span class="detail-sub">I analyzed timing across the purchase flow and deployed a fix for an iOS purchase flow that could stall indefinitely. When a previously fulfilled store transaction was retried, the server returned success without granting items again. I also added locking to confirmation and retry requests. In a separate refund operation, I sent 18,210 in-game mail messages and reconciled the batch against the database with zero missing or duplicate deliveries.</span></li>
+              <li><b>Operations tools and cloud costs</b><span class="detail-sub">I added item search and quantity checks to mail delivery and deployed CSV export and bulk grants with previews and capacity warnings to the development environment. I reviewed billing and unused resources across seven AWS accounts and reported estimated savings of about $1,690 per month (21%).</span></li>
+            </ul>
+          </section>
         </div>
         <aside class="deep-side"><img src="images/놀러와마이홈.png" alt="Welcome to My Home game screen" loading="lazy"></aside>
       </div>
     </article>
 
-    <article class="deep collapsed" id="deep-chungbuk">
+    <article class="deep collapsed" id="deep-myhome-data">
       <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">03</span>
+        <div>
+          <h3 class="deep-title">My Home game data editor and build tool <span class="deep-toggle-label">View details</span></h3>
+          <p class="deep-meta">Welcome to My Home · Development environment · Dec 1–2, 2026 (less than 1 month)</p>
+          <p class="deep-context">A web workflow for editing, reviewing, building, deploying, and committing 203 sheets across 62 Excel files</p>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
+        </div>
+        <span class="deep-chevron chev" aria-hidden="true"></span>
+      </header>
+      <div class="deep-kpis">
+        <div class="stat-pair"><span class="stat-name">Build compatibility</span><span class="stat-value"><strong>Matching outputs for 145 tables</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">Large table transfer</span><span class="stat-value"><strong>18 MB → about 2 MB</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">First use</span><span class="stat-value"><strong>2 verified web commits</strong></span></div>
+      </div>
+      <div class="deep-grid no-side">
+        <div class="deep-main">
+          <section class="deep-block">
+            <h4>Context and ownership</h4>
+            <ul class="duty-detail">
+              <li><b>Even a single value change took too long</b><span class="detail-sub">As the game data grew, Excel files took longer to open, and the desktop build tool took a long time to regenerate outputs. Even changing one value meant waiting for the file to open, making the edit, and waiting for the build to finish.</span></li>
+              <li><b>Source spreadsheets and generated files drifted apart</b><span class="detail-sub">Planners edited Excel files locally, ran a desktop build tool to generate server SQL, client SQLite files, and code, then selected files to commit to SVN. Omitting generated files or editing them separately left the repository with inconsistent source data and outputs.</span></li>
+              <li><b>My role</b><span class="detail-sub">I owned requirements, backend and UI implementation, build and SVN integration, deployment to the development environment, verification, and user documentation. I used feedback from planners to refine editing and commit review.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Design and implementation</h4>
+            <ul class="duty-detail">
+              <li><b>Preserving build outputs</b><span class="detail-sub">I reused the existing build tool's Excel reader and writer to preserve number formats, empty cells, and line breaks. For enum and XML generators that read Excel directly, I supplied edited values while preserving blank rows and values outside the editor. I included a hash of the web data in the cache key so edited outputs were regenerated.</span></li>
+              <li><b>Concurrent editing and change history</b><span class="detail-sub">The editor validates types and composite keys. Cell-level optimistic locking and table version checks for row inserts and deletes prevent one save from overwriting another user's changes. Each save records previous and new values, and reverts use the same validation flow after a preview.</span></li>
+              <li><b>SVN updates and commit review</b><span class="detail-sub">I compared the SVN commit timestamp of the spreadsheet with the last import timestamp to detect changes and flag conflicts on web-edited sheets. The commit screen explains why files changed, shows cell-level diffs, and leaves files that could overwrite manual changes unchecked by default. Builds, updates, and commits share one lock for the SVN working copy.</span></li>
+              <li><b>Large tables and SQL diffs</b><span class="detail-sub">For a table with roughly 17,000 rows and 130 columns, I tracked only edited rows and switched to array payloads with gzip, reducing transfer size from 18 MB to about 2 MB. I replaced comparison of entire 65 MB SQL files in memory with line-by-line reading and per-table hashes.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Verification and results</h4>
+            <ul class="duty-detail">
+              <li><b>145 baseline tables</b><span class="detail-sub">I imported the SVN baseline and checked intermediate data, server SQL, and build outputs for 145 tables. All matched.</span></li>
+              <li><b>Enum and XML regression check</b><span class="detail-sub">With no web edits, I compared full generated outputs across 203 sheets and found zero file differences. A trial edit changed only the three affected files.</span></li>
+              <li><b>Development use</b><span class="detail-sub">I verified the first two commits a planner made to the data and client repositories after editing and building in the web app. The largest table opened in about 3.5 seconds, and the commit window with table-level SQL comparisons opened in about 0.3 seconds.</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <article class="deep collapsed" id="deep-chungbuk">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
+        <span class="deep-num">04</span>
         <div>
           <h3 class="deep-title">Chungcheongbuk-do Education Office HR System <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">UXIS, 2021.12 – 2022.07 (8 months)</p>
@@ -626,7 +683,7 @@
     </article>
 
     <article class="deep collapsed" id="deep-cpp">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">04</span><div>
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">05</span><div>
         <h3 class="deep-title">C++ Network Game Server Learning Project <span class="deep-toggle-label">View details</span></h3><p class="deep-meta">Personal project, 2026.07 – present (5 months as of 2026.11)</p><p class="deep-context">Progresses from connection handling in v1–v6 to IOCP chat in v7 and a 20Hz game loop with grid AOI in v8</p>
         <p class="deep-team"><b>What is AOI?</b>AOI (Area of Interest) is the nearby information a player needs. Even with 4,000 connected players, someone with only 30 nearby needs updates for those 30. In v8, this means the current grid cell and its eight neighbors (3×3): players appear when they enter and disappear when they leave. The range follows grid cells rather than the screen or walls, so crowded areas still generate more updates.</p>
         <div class="tags"><span>C++20</span><span>CMake</span><span>Linux</span><span>Windows</span><span>epoll</span><span>IOCP</span><span>20Hz</span><span>AOI</span><span>Qt</span></div>
@@ -682,7 +739,7 @@
     </article>
     <article class="deep collapsed" id="deep-dameokja">
       <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">05</span>
+        <span class="deep-num">06</span>
         <div>
           <h3 class="deep-title">Dameokja <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">Kakao Tech Bootcamp team project, 2026.08 – present (4 months as of 2026.11)</p>
@@ -963,6 +1020,8 @@
               <li><b>MySQL version migration with source code fixes for compatibility and stability</b><span class="detail-sub">With MySQL 5.7 reaching end-of-life, an upgrade to 8.0 was required. Fixed the breaking changes (caching_sha2_password authentication, GROUP BY implicit sorting and ONLY_FULL_GROUP_BY, new reserved words such as rank and groups), updated source code, tested, and rolled out to Japan, global, and Taiwan first (July 2024) and Korea later (November 2024).</span></li>
               <li><b>Looker Studio data visualization dashboard to improve operations team efficiency</b><span class="detail-sub">Connected BigQuery with Looker Studio so game currency and log data could be checked at a glance on the dashboard, directly supporting the operations team's decision-making.</span></li>
               <li><b>On-call incident response: Japan server disk-full outage</b><span class="detail-sub">Responded to a late-night outage on the Japan server. Running df confirmed the disk was full due to accumulated log files, because the crontab-based log cleanup batch had been malfunctioning. Cleared old log files to restore the server, then audited and re-automated the batch job to prevent recurrence.</span></li>
+              <li><a href="#myhome-launch">Live launch, payment retries, and refund reconciliation</a></li>
+              <li><a href="#deep-myhome-data">Web-based game data editor and build tool</a></li>
             </ul>
           </div>
           <img src="images/놀러와마이홈.png" alt="Welcome to My Home" class="proj-image" loading="lazy">
@@ -1519,7 +1578,7 @@
       </div>
       <div class="edu-col">
         <h3>Training</h3>
-        <div class="edu-item"><span class="period">2026.05.12 – 2026.11.12</span><b>KakaoTech Bootcamp, Generative AI Course</b><span class="sub">Korea Radio Promotion Association, in progress</span></div>
+        <div class="edu-item"><span class="period">2026.05.12 – 2026.11.17</span><b>KakaoTech Bootcamp, Generative AI Course</b><span class="sub">Korea Radio Promotion Association, completed</span></div>
         <div class="edu-item"><span class="period">2023.11.29 – 2024.01.17</span><b>Game Application Programming Course</b><span class="sub">Seoul Game Academy Busan, left the program upon employment</span></div>
       </div>
       <div class="edu-col" id="lang-cert">
