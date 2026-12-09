@@ -236,7 +236,7 @@
         <span class="metric-label">Ranking query time</span>
         <span class="metric-before"><span class="sr-only">Before: </span>10–20 s</span>
         <span class="metric-after"><span class="sr-only">After: </span>1–2 s</span>
-        <span class="metric-note">CocoMine, Redis caching and paging</span>
+        <span class="metric-note">CocoMine Sanrio Characters, Redis caching and paging</span>
       </div>
       <div class="metric">
         <span class="metric-label">Payment errors</span>
@@ -264,7 +264,7 @@
         <p class="game-genre">Cozy life simulation SNS</p>
         <div class="game-work">
           <span class="game-work-label">What I did</span>
-          <ul class="game-points"><li>Login locks: 30 s–3 min → 10–30 s</li><li>Redis ranking: 10–20 s → 1–2 s</li><li>Auto-scaling channel pool</li><li>New chat server</li></ul>
+          <ul class="game-points"><li>Login locks: 30 s–3 min → 10–30 s</li><li>Auto-scaling channel pool</li><li>Chat server expansion, new village/cadastral map servers</li><li>Bulk data processing: 5–15 s → 2–6 s</li></ul>
         </div>
         <p class="game-stack">Go / C# / MySQL / Redis</p>
         <a class="game-detail-link" href="#deep-cocomine">Details</a>
@@ -275,7 +275,7 @@
         <p class="game-genre">Metaverse community</p>
         <div class="game-work">
           <span class="game-work-label">What I did</span>
-          <ul class="game-points"><li>Chat and plaza servers</li><li>ASP.NET Core admin</li><li>Per-thread session isolation</li><li>BigQuery statistics</li></ul>
+          <ul class="game-points"><li>New chat and plaza servers</li><li>Redis ranking: 10–20 s → 1–2 s</li><li>Per-thread session isolation</li><li>ASP.NET Core admin, BigQuery statistics</li></ul>
         </div>
         <p class="game-stack">Go / C# / BigQuery</p>
         <a class="game-detail-link" href="#project-sanrio">Details</a>
@@ -326,7 +326,7 @@
         <dl class="case-steps">
           <div class="case-step"><dt>Problem</dt><dd>Locks on every login API forced all users' requests into a single line, so waits grew whenever traffic spiked.</dd></div>
           <div class="case-step"><dt>Fix</dt><dd>Reduced contention around the request-wide locks and split independent work to run in parallel. Also expanded the DB connection pool and added missing indexes.</dd></div>
-          <div class="case-step is-result"><dt>Result</dt><dd>Login dropped from 30 s to 3 min down to 10–30 s, and ranking queries from 10–20 s to 1–2 s after moving to Redis.</dd></div>
+          <div class="case-step is-result"><dt>Result</dt><dd>Login dropped from 30 s to 3 min down to 10–30 s, and item and ranking data processing from 5–15 s to 2–6 s.</dd></div>
         </dl>
       </div>
       <div>
@@ -334,7 +334,7 @@
           <li class="is-changed"><b>LOGIN</b><span>Less lock contention</span></li>
           <li class="is-changed"><b>SESSION</b><span>Concurrent requests split</span></li>
           <li class="is-changed"><b>CHANNEL POOL</b><span>Least-loaded, auto scale-out</span></li>
-          <li class="is-changed"><b>REDIS</b><span>Ranking cache</span></li>
+          <li class="is-changed"><b>REDIS</b><span>Real-time ranking</span></li>
           <li class="is-changed"><b>MYSQL</b><span>Persistent data, indexes</span></li>
         </ol>
         <p class="flow-legend"><i aria-hidden="true"></i>I fixed the bottlenecks in the existing login flow and designed the new channel pool distribution.</p>
@@ -368,7 +368,6 @@
       </header>
       <div class="deep-kpis">
         <div class="stat-pair"><span class="stat-name">Login processing time</span><span class="stat-value"><s>30 s to 3 min</s><strong>10–30 s</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">Ranking query time</span><span class="stat-value"><s>10–20 s</s><strong>1–2 s</strong></span></div>
         <div class="stat-pair"><span class="stat-name">Item and ranking data processing</span><span class="stat-value"><s>5–15 s</s><strong>2–6 s</strong></span></div>
       </div>
       <div class="deep-grid">
@@ -378,8 +377,7 @@
             <ul class="duty">
               <li>The login flow mixed DB row locks, locks on objects shared across sessions, and Redis locks, so under load even different users' sessions queued one after another</li>
               <li>The plaza and village packed all users into a single channel, causing lag and disconnections</li>
-              <li>Every ranking request read MySQL directly, creating heavy load under concurrent requests</li>
-              <li>There was no real-time chat between users</li>
+              <li>Reading and updating large data such as items and rankings caused lag</li>
               <li>The operations team had to ask the dev team every time they needed game data</li>
             </ul>
           </section>
@@ -392,7 +390,7 @@
           </section>
           <section class="deep-block">
             <h4>Task</h4>
-            <ul class="chips"><li>Login stabilization</li><li>Plaza/village channel distribution</li><li>New chat server</li><li>Faster ranking queries</li><li>Operations tool design</li></ul>
+            <ul class="chips"><li>Login stabilization</li><li>Plaza/village channel distribution</li><li>Chat server expansion</li><li>Large-data query optimization</li><li>Operations tool design</li></ul>
           </section>
           <section class="deep-block">
             <h4>How I solved it</h4>
@@ -400,8 +398,8 @@
               <li><b>Login bottleneck: less lock contention, independent work in parallel</b><p>After taking over the server alone, I traced the login code, where DB row locks, shared-object locks, and Redis locks overlapped and serialized requests. I kept each lock only around what it actually had to protect, reduced contention around the request-wide locks, and separated independent work so it runs in parallel. The remaining bottleneck was cleared by expanding the DB connection pool and adding missing indexes.</p></li>
               <li><b>Channel pool: place users in the least-loaded channel</b><p>Gave the plaza and village a pool of 5 channels by default and designed distribution logic that assigns new users to the channel with the fewest users. Per-channel user state is isolated so only users in the same channel interact. Per-channel user counters are protected against race conditions under concurrent joins with Go's sync.Mutex.</p></li>
               <li><b>Auto scale-out: 5 new channels at 25 of 30</b><p>When all channels approach 25 of their 30-user capacity, 5 channels are provisioned at once. New users are then placed gradually to prevent a thundering herd onto the new channels. The 30-user capacity was confirmed through blind playtesting.</p></li>
-              <li><b>New chat server</b><p>Agreed on the spec with the planning team, then built the chat server from design through implementation. Also added the village and district servers, with interactive items, interaction motions, and an address system inside the village.</p></li>
-              <li><b>Ranking: from direct MySQL reads to Redis</b><p>Contribution and fashion-match scores are written to Redis in real time, and reads go through paging and Redis caching. Ranking views no longer hit the DB repeatedly.</p></li>
+              <li><b>Chat server expansion, new village and district map servers</b><p>Agreed on the spec with the planning team, then redesigned the chat server built for CocoMine Sanrio Characters to fit CocoMine. Also added the village and district servers, with interactive items, interaction motions, and an address system inside the village.</p></li>
+              <li><b>Ranking: real-time updates in Redis</b><p>Building on the Redis ranking structure migrated in CocoMine Sanrio Characters, contribution and fashion-match scores are written to Redis in real time, and reads go through paging and Redis caching.</p></li>
               <li><b>Operations tool and query tuning</b><p>Finalized requirements with the operations team, then designed and built the ops tool and a coupon server on ASP.NET Core Blazor. Server logs are uploaded to S3 and loaded into BigQuery for analytics. Applied indexing and query optimization to lagging paths, cutting read/update time for large item and ranking data from 5–15 s to 2–6 s.</p></li>
             </ol>
           </section>
@@ -456,7 +454,7 @@
           <section class="deep-block">
             <h4>Result</h4>
             <ul class="duty">
-              <li>Login time cut from 30 s to 3 min down to 10–30 s, ranking queries from 10–20 s to 1–2 s</li>
+              <li>Login time cut from 30 s to 3 min down to 10–30 s, and item and ranking data processing from 5–15 s to 2–6 s</li>
               <li>Single-channel overcrowding in the plaza and village eased by least-loaded placement and auto scale-out</li>
               <li>Social content expanded with user chat, the village, and the district map</li>
             </ul>
@@ -918,15 +916,15 @@
         <span class="proj-chevron chev" aria-hidden="true"></span>
         <p class="proj-genre">Genre: Social networking service (SNS), cozy life simulation</p>
         <ul class="duty">
-          <li>Login bottleneck fix (30 s to 3 min down to 10–30 s), ranking Redis migration (10–20 s to 1–2 s), new chat server, channel distribution logic</li>
+          <li>Login bottleneck fix (30 s to 3 min down to 10–30 s), channel distribution logic, chat server expansion, new village/district map servers</li>
         </ul>
         <div class="tags"><span>Go</span><span>C#</span><span>WebSocket</span><span>TCP / protobuf</span><span>ASP.NET Core</span><span>MySQL</span><span>Redis</span><span>BigQuery</span></div>
         <div class="proj-detail"><div class="proj-detail-inner">
           <div class="proj-detail-text">
             <ul class="duty-detail">
               <li><b>Reduced query latency and login bottlenecks</b><span class="detail-sub">While building on the CocoMine Sanrio Characters codebase, identified lagging paths and applied indexing and query optimization, reducing item and ranking data read/update time from 5–15 s to 2–6 s. In the login flow, traced the DB row locks, shared-object locks, and Redis locks in the login code, reduced contention from locks that blocked the full request, and separated independent work for parallel execution. Expanded the DB connection pool and added indexes, cutting login time from 30 s to 3 min down to 10–30 s.</span></li>
-              <li><b>Developed chat, plaza, village, and district servers for diverse user interactions</b><span class="detail-sub">Added village and district servers for new content variety, and introduced interactive items, interaction motions, and an address system within the village.</span></li>
-              <li><b>Redis-based ranking management and game server content development</b><span class="detail-sub">Migrated the frequently queried ranking system to Redis, reducing query time from 10–20 s to 1–2 s.</span></li>
+              <li><b>Developed chat, plaza, village, and district servers for diverse user interactions</b><span class="detail-sub">Redesigned the chat server built for CocoMine Sanrio Characters to fit CocoMine. Added village and district servers for new content variety, and introduced interactive items, interaction motions, and an address system within the village.</span></li>
+              <li><b>Redis-based ranking management and game server content development</b><span class="detail-sub">Building on the Redis ranking structure migrated in CocoMine Sanrio Characters, reflected donation contribution and fashion-match scores in real time and served reads with paging and caching.</span></li>
               <li><b>Team collaboration and technical direction review</b><span class="detail-sub">Worked as one of two server developers in a team of 2 server, 5 client, and 1 UI developers, handling server-side content development. Coordinated implementation schedules and test plans in team meetings, and reviewed key technical decisions such as channel distribution and scale-out logic with the CTO before applying them. After the other server developer left mid-project, continued solo; after launch, independently identified and resolved structural issues in the existing codebase.</span></li>
               <li><b>Pre-launch load testing with a custom bot</b><span class="detail-sub">Built an automated load-testing bot covering connection, login, and basic gameplay and ran 1,000+ bots at once to verify stability before launch. Identified high load on the login, item, and plaza/chat paths, then restructured those areas and reviewed the codebase for lock contention, race conditions, and potential deadlocks.</span></li>
               <li><b>On-call incident response: missing event launch and login delays</b><span class="detail-sub">Responded to a late-night incident where a planning team event failed to go live; investigation revealed the data had been omitted from the commit. Received the re-committed file and hot-deployed without downtime to restore the event. Also resolved a separate incident where a specific user's excessive item count triggered a lock that delayed all other users' logins, applying indexing and a limit-based mitigation immediately, then redesigning the lock structure as a long-term fix.</span></li>
@@ -944,7 +942,7 @@
         <ul class="duty">
           <li>Led full administrative system development; improved server performance through data management and optimization</li>
           <li>Built chat and plaza servers for real-time user interaction</li>
-          <li>Redis-based ranking management and thread-based session isolation for stability and scalability</li>
+          <li>Redis ranking migration (10–20 s to 1–2 s) and thread-based session isolation for stability and scalability</li>
         </ul>
         <div class="tags"><span>Go</span><span>C#</span><span>ASP.NET Core</span><span>MySQL</span><span>Redis</span><span>BigQuery</span></div>
         <div class="proj-detail"><div class="proj-detail-inner">
@@ -1054,7 +1052,7 @@
       <div class="job-head" tabindex="0" data-toggle>
         <div class="job-head-main">
           <h3 class="company">UXIS</h3>
-          <span class="period">2023.04 – 2023.08 (4 months)</span>
+          <span class="period">2023.04 – 2023.08 (5 months)</span>
           <span class="proj-count">2 projects</span>
         </div>
         <span class="job-chevron chev" aria-hidden="true"></span>
