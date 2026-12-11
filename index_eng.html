@@ -6,7 +6,7 @@
 <title>Steve Park | Game Server / Backend Developer Portfolio</title>
 <meta name="description" content="Portfolio of Steve Park (Park Sang Ouk), a game server and backend developer who built and ran live servers for five mobile games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="style.css?v=20261122f">
+<link rel="stylesheet" href="style.css?v=20261211b">
 <script>
   (() => {
     const storageKey = 'portfolio_analytics_opt_out';
@@ -53,7 +53,6 @@
       <li><a href="#introduce">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#career">Career</a></li>
-      <li><a href="#impact">Results</a></li>
       <li><a href="#highlights">Highlights</a></li>
       <li><a href="#incidents">Incidents</a></li>
       <li><a href="#career-detail">Projects</a></li>
@@ -71,20 +70,32 @@
       <div class="hero-kicker">
         <b>Game Server / Backend Developer</b>
         <span class="sep" aria-hidden="true"></span>
-        <span>4 years, 5 live mobile games</span>
+        <span>4 years 5 months · 5 live games · Korea, Japan, Taiwan, English-speaking regions</span>
       </div>
-      <h1>Building stability where no one sees it.</h1>
-      <p class="hero-intro">I ran mobile game servers live across Korea, Japan, Taiwan, and English-speaking regions, and fixed login bottlenecks, slow ranking queries, and payment errors by tracing them to the root cause and reworking the structure.</p>
+      <h1>I'm Steve Park, a backend developer who built and ran the servers of five live games.</h1>
+      <p class="hero-intro">I fixed login bottlenecks, real-time channel distribution, and payment and grant consistency by tracing each to its root cause and reworking the structure.</p>
+      <ul class="hero-metrics" aria-label="Key results">
+        <li>
+          <span class="hm-label">Login time</span>
+          <span class="hm-value"><s>30 s–3 min</s><span class="sr-only"> to</span> 10–30 s</span>
+          <span class="hm-cond">CocoMine live, during login surges · before vs. after reducing lock contention and parallelizing</span>
+        </li>
+        <li>
+          <span class="hm-label">Ranking queries</span>
+          <span class="hm-value"><s>10–20 s</s><span class="sr-only"> to</span> 1–2 s</span>
+          <span class="hm-cond">CocoMine Sanrio Characters live · before vs. after moving to Redis caching and paging</span>
+        </li>
+        <li>
+          <span class="hm-label">Payment errors</span>
+          <span class="hm-value"><s>4–5 a day</s><span class="sr-only"> to</span> 1 every 1–2 weeks</span>
+          <span class="hm-cond">Welcome to My Home, live in 4 regions · before vs. after handling each payment state separately</span>
+        </li>
+      </ul>
       <div class="hero-actions">
-        <a href="#highlights" class="btn-primary">See highlight projects<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        <a href="#highlights" class="btn-primary">See key cases<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
         <a href="https://github.com/1sanguk" target="_blank" rel="noopener" class="text-link">github.com/1sanguk</a>
+        <a href="mailto:1sanguk@naver.com" class="text-link">1sanguk@naver.com</a>
       </div>
-      <dl class="hero-facts">
-        <div><dt>Role</dt><dd>Game server, server/backend development</dd></div>
-        <div><dt>Experience</dt><dd>4 years</dd></div>
-        <div><dt>Live games</dt><dd>5 mobile games</dd></div>
-        <div><dt>Regions</dt><dd>KR, JP, TW, English</dd></div>
-      </dl>
     </div>
 
     <div class="hero-phones">
@@ -108,7 +119,7 @@
   <div class="wrap intro-grid">
     <div>
       <div class="section-label">About</div>
-      <h2 class="section-title">I fix the structure, not the symptom.</h2>
+      <h2 class="section-title">I follow a problem back to where it started.</h2>
     </div>
     <div class="intro-body">
       <p>Over 4 years as a game server and backend developer, I've built hands-on experience that spans far beyond maintenance and new features, covering performance optimization, operational infrastructure, and real-time server design. Directly responsible for live services running across Korea, Japan, Taiwan, and English-speaking regions, I've tracked down and resolved issues that cut straight to the heart of stability and performance: eliminating login bottlenecks, migrating ranking systems to Redis, building a chat server from the ground up, stabilizing payments, and executing DB migrations.</p>
@@ -124,55 +135,32 @@
         <div class="section-label">Skills</div>
         <h2 class="section-title">Tools I've worked with</h2>
       </div>
-      <p class="section-desc">Duration includes professional work, projects, training, and self-study. Bars show proficiency on a five-step scale.</p>
+      <p class="section-desc">Production skills from live services are kept apart from skills I'm building through personal and team projects.</p>
     </div>
-    <div class="skills-grid">
-      <div class="skill-col">
-        <h3>Backend languages</h3>
-        <div class="skill-row"><span class="skill-name">Java</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="Proficient"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">5 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">JavaScript</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="Proficient"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">C#</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">PHP</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Python</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Node.js</span><span class="skill-meta"><span class="meter" data-level="2" role="img" aria-label="Elementary"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">Go</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1.5 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">C</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">C++</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
+    <div class="exp-grid">
+      <div class="exp-group">
+        <h3>Production <span>Built and run in live services and business systems</span></h3>
+        <dl class="exp-list">
+          <div><dt>Go</dt><dd>TCP (protobuf) real-time servers: plaza, village, chat, and cadastral map servers; channel-pool distribution and auto-scaling<small>CocoMine, CocoMine Sanrio Characters</small></dd></div>
+          <div><dt>C#</dt><dd>Reduced login lock contention in the WebSocket game server; ASP.NET Core Blazor ops tools and admin<small>CocoMine, CocoMine Sanrio Characters</small></dd></div>
+          <div><dt>Java · Spring</dt><dd>Maintained game servers across 4 regions and designed consistent payment retries; Spring and eGovFramework backends for public-sector SI<small>Welcome to My Home / UXIS</small></dd></div>
+          <div><dt>MySQL</dt><dd>Rolled 5.7 to 8.0 out region by region across 4 regions; added missing indexes and tuned DB connection pools<small>Welcome to My Home, CocoMine</small></dd></div>
+          <div><dt>Redis</dt><dd>Moved ranking queries to Redis caching and paging (10–20 s to 1–2 s); session keys<small>CocoMine Sanrio Characters, CocoMine</small></dd></div>
+          <div><dt>AWS · Linux</dt><dd>26 AWS alarms wired to Google Chat, cost review across 7 accounts, moved AWS infrastructure to in-house Linux servers<small>Welcome to My Home, GirlGlobe, Yumi's Cells</small></dd></div>
+          <div><dt>BigQuery · Looker Studio</dt><dd>Server log statistics and operations dashboards<small>Welcome to My Home, CocoMine Sanrio Characters</small></dd></div>
+          <div><dt>Python · PHP</dt><dd>Game server maintenance, admin statistics, and currency-flow statistics<small>GirlGlobe (Python), Yumi's Cells (PHP)</small></dd></div>
+        </dl>
       </div>
-      <div class="skill-col">
-        <h3>Databases</h3>
-        <div class="skill-row"><span class="skill-name">MySQL</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="Proficient"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">5 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Google BigQuery</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Redis</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1.5 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">MSSQL</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Oracle</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">PostgreSQL</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-      </div>
-      <div class="skill-col">
-        <h3>Server / infrastructure</h3>
-        <div class="skill-row"><span class="skill-name">AWS</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Apache</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">Express</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">IIS</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">SSL</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">Tomcat</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-      </div>
-      <div class="skill-col">
-        <h3>Frameworks / tools</h3>
-        <div class="skill-row"><span class="skill-name">GitHub</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="Proficient"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">5 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Spring Framework</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="Proficient"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">eGovFramework</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="Proficient"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">SVN</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">ASP.NET Core</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">Spring Boot</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">Nexacro</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">React Native</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-      </div>
-      <div class="skill-col">
-        <h3>ETC</h3>
-        <div class="skill-row"><span class="skill-name">Looker Studio</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="Intermediate"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2 yrs</span></span></div>
-        <div class="skill-row"><span class="skill-name">OKTA SSO</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
-        <div class="skill-row"><span class="skill-name">PWA</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="Beginner"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1 yr</span></span></div>
+      <div class="exp-group is-learning">
+        <h3>Learning &amp; projects <span>Kept separate from production experience</span></h3>
+        <dl class="exp-list">
+          <div><dt>C++</dt><dd>Personal learning project: IOCP, a 20 Hz game loop, and grid AOI, built and measured step by step from v1 to v8<small>C++ network game server</small></dd></div>
+          <div><dt>AI service</dt><dd>Designed and built a photo-recognition pipeline on PP-OCRv5 and FastAPI, with evaluation criteria and automated tests<small>Dameokja (Kakao Tech Bootcamp team project)</small></dd></div>
+        </dl>
+        <div class="exp-other">
+          <h4>Also used</h4>
+          <p>JavaScript, Node.js·WebRTC, MSSQL, Oracle, PostgreSQL, Apache, Tomcat, IIS, Express, Nexacro, React Native, OKTA SSO, PWA, SVN, GitHub</p>
+        </div>
       </div>
     </div>
   </div>
@@ -209,40 +197,8 @@
           <div class="cc-entry"><span class="period">2023.04 – 2023.08 (5 months)</span><b>UXIS</b><span class="sub">Contract Software Developer<br>SW and server development</span></div>
         </div>
         <div class="career-col is-skywalk" style="--w:43.33%">
-          <div class="cc-entry"><span class="period">2024.01 – 2026.02 (2 years 2 months)</span><b>SKYWALK</b><span class="sub">Server Developer<br>Game server content development and maintenance</span></div>
+          <div class="cc-entry"><span class="period">2024.01 – 2026.02 (2 years 2 months)</span><b>SKYWALK</b><span class="sub">Server Developer<br>Game server content development and maintenance</span><span class="cc-note">After leaving, I separately took on the Welcome to My Home live launch and its planning-data tool in Nov–Dec 2026.</span></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section impact reveal" id="impact">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="section-label">Results</div>
-        <h2 class="section-title">Not "faster," but proven in numbers</h2>
-      </div>
-      <p class="section-desc">I prioritized the delays players actually felt and the risks the operations team carried, and fixed the structure rather than the symptom.</p>
-    </div>
-    <div class="metrics">
-      <div class="metric">
-        <span class="metric-label">Login processing time</span>
-        <span class="metric-before"><span class="sr-only">Before: </span>30 s to 3 min</span>
-        <span class="metric-after"><span class="sr-only">After: </span>10–30 s</span>
-        <span class="metric-note">CocoMine, less lock contention and parallel work</span>
-      </div>
-      <div class="metric">
-        <span class="metric-label">Ranking query time</span>
-        <span class="metric-before"><span class="sr-only">Before: </span>10–20 s</span>
-        <span class="metric-after"><span class="sr-only">After: </span>1–2 s</span>
-        <span class="metric-note">CocoMine Sanrio Characters, Redis caching and paging</span>
-      </div>
-      <div class="metric">
-        <span class="metric-label">Payment errors</span>
-        <span class="metric-before"><span class="sr-only">Before: </span>4–5 per day</span>
-        <span class="metric-after"><span class="sr-only">After: </span>1 per 1–2 wks</span>
-        <span class="metric-note">Welcome to My Home, retry-safe consistency</span>
       </div>
     </div>
   </div>
@@ -317,40 +273,13 @@
   </div>
 </section>
 
-<section class="section reveal" id="case">
-  <div class="wrap">
-    <div class="case">
-      <div>
-        <div class="section-label">Case study / CocoMine</div>
-        <h2 class="case-title">Bottlenecks that grew with concurrency, solved in the structure.</h2>
-        <dl class="case-steps">
-          <div class="case-step"><dt>Problem</dt><dd>Locks on every login API forced all users' requests into a single line, so waits grew whenever traffic spiked.</dd></div>
-          <div class="case-step"><dt>Fix</dt><dd>Reduced contention around the request-wide locks and split independent work to run in parallel. Also expanded the DB connection pool and added missing indexes.</dd></div>
-          <div class="case-step is-result"><dt>Result</dt><dd>Login dropped from 30 s to 3 min down to 10–30 s, and item and ranking data processing from 5–15 s to 2–6 s.</dd></div>
-        </dl>
-      </div>
-      <div>
-        <ol class="flow" aria-label="CocoMine request flow">
-          <li class="is-changed"><b>LOGIN</b><span>Less lock contention</span></li>
-          <li class="is-changed"><b>SESSION</b><span>Concurrent requests split</span></li>
-          <li class="is-changed"><b>CHANNEL POOL</b><span>Least-loaded, auto scale-out</span></li>
-          <li class="is-changed"><b>REDIS</b><span>Real-time ranking</span></li>
-          <li class="is-changed"><b>MYSQL</b><span>Persistent data, indexes</span></li>
-        </ol>
-        <p class="flow-legend"><i aria-hidden="true"></i>I fixed the bottlenecks in the existing login flow and designed the new channel pool distribution.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section reveal" id="highlights">
   <div class="wrap">
     <div class="section-head">
       <div>
         <div class="section-label">Highlight projects</div>
-        <h2 class="section-title">Six projects where I followed the problem through</h2>
+        <h2 class="section-title">Key cases where I followed the problem through</h2>
       </div>
-      <p class="section-desc">Each project is laid out as situation, task, how I solved it, and result. Where the structure changed, a diagram shows how. Select a title to collapse a project.</p>
     </div>
 
     <article class="deep collapsed" id="deep-cocomine">
@@ -471,13 +400,12 @@
         <aside class="deep-side"><img src="images/코코마인.png" alt="CocoMine game screen" loading="lazy"></aside>
       </div>
     </article>
-
     <article class="deep collapsed" id="deep-myhome">
       <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">02</span>
         <div>
           <h3 class="deep-title">Welcome to My Home <span class="deep-toggle-label">View details</span></h3>
-          <p class="deep-meta">SKYWALK, 2024.01 – 2026.02 (2 years 2 months)</p>
+          <p class="deep-meta">SKYWALK, 2024.01 – 2026.02 (2 years 2 months) · The Nov–Dec 2026 live launch was a separate engagement after leaving</p>
           <p class="deep-context">Lifestyle simulation SNG, KR/JP/TW/EN 4 regions, 200K+ users, CCU 200–2,000</p>
           <div class="tags"><span>Java</span><span>MySQL</span><span>BigQuery</span><span>AWS</span><span>Looker Studio</span></div>
         </div>
@@ -549,7 +477,7 @@
             </ul>
           </section>
           <section class="deep-block" id="myhome-launch">
-            <h4>Live launch and operations · Nov–Dec 2026</h4>
+            <h4>Live launch and operations · Nov–Dec 2026 <span class="after-note">Separate engagement after leaving</span></h4>
             <ul class="duty-detail">
               <li><b>Launch traffic and recovery</b><span class="detail-sub">Concurrent users rose from about 100 to over 1,000 at launch, and game server CPU reached 99%. I added two game servers and verified that the load balancer and session service recognized them. I raised the session service heap from 256 MB to 2 GB to relieve GC pressure and restored login by restarting the social service during an approximately three-minute outage around an Aurora failover.</span></li>
               <li><b>Operational automation and log retention</b><span class="detail-sub">I set up CPU, GC, database, and HTTP 5xx monitoring and routed 26 AWS alarms and events from RDS, disk monitoring, and other services to Google Chat. I standardized log backups across five servers and automated service stops, restarts, deployment checks, and weekday morning health reports.</span></li>
@@ -562,126 +490,8 @@
         <aside class="deep-side"><img src="images/놀러와마이홈.png" alt="Welcome to My Home game screen" loading="lazy"></aside>
       </div>
     </article>
-
-    <article class="deep collapsed" id="deep-myhome-data">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">03</span>
-        <div>
-          <h3 class="deep-title">My Home game data editor and build tool <span class="deep-toggle-label">View details</span></h3>
-          <p class="deep-meta">Welcome to My Home · Development environment · Dec 1–2, 2026 (less than 1 month)</p>
-          <p class="deep-context">A web workflow that connects editing, change review, building, deployment, and SVN commits for 203 sheets across 62 Excel files</p>
-          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
-        </div>
-        <span class="deep-chevron chev" aria-hidden="true"></span>
-      </header>
-      <div class="deep-kpis">
-        <div class="stat-pair"><span class="stat-name">Build compatibility</span><span class="stat-value"><strong>Matching outputs for 145 tables</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">Large table transfer</span><span class="stat-value"><strong>18 MB → about 2 MB</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">First use</span><span class="stat-value"><strong>2 verified web commits</strong></span></div>
-      </div>
-      <div class="deep-grid no-side">
-        <div class="deep-main">
-          <section class="deep-block">
-            <h4>Context and ownership</h4>
-            <ul class="duty-detail">
-              <li><b>Even a single value change took too long</b><span class="detail-sub">As the game data grew, Excel files took longer to open, and the desktop build tool took a long time to regenerate outputs. Even changing one value meant waiting for the file to open, making the edit, and waiting for the build to finish.</span></li>
-              <li><b>Source spreadsheets and generated files drifted apart</b><span class="detail-sub">Planners edited Excel files locally, ran a desktop build tool to generate server SQL, client SQLite files, and code, then selected files to commit to SVN. Omitting generated files or editing them separately left the repository with inconsistent source data and outputs.</span></li>
-              <li><b>My role</b><span class="detail-sub">I owned requirements, backend and UI implementation, build and SVN integration, deployment to the development environment, verification, and user documentation. I used feedback from planners to refine editing and commit review.</span></li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>Design and implementation</h4>
-            <ul class="duty-detail">
-              <li><b>Preserving build outputs</b><span class="detail-sub">I reused the existing build tool's Excel reader and writer to preserve number formats, empty cells, and line breaks. For enum and XML generators that read Excel directly, I supplied edited values while preserving blank rows and values outside the editor. I included a hash of the web data in the cache key so edited outputs were regenerated.</span></li>
-              <li><b>Concurrent editing and change history</b><span class="detail-sub">The editor validates types and composite keys. Cell-level optimistic locking and table version checks for row inserts and deletes prevent one save from overwriting another user's changes. Each save records previous and new values, and reverts use the same validation flow after a preview.</span></li>
-              <li><b>SVN updates and commit review</b><span class="detail-sub">I compared the SVN commit timestamp of the spreadsheet with the last import timestamp to detect changes and flag conflicts on web-edited sheets. The commit screen explains why files changed, shows cell-level diffs, and leaves files that could overwrite manual changes unchecked by default. Builds, updates, and commits share one lock for the SVN working copy.</span></li>
-              <li><b>Large tables and SQL diffs</b><span class="detail-sub">For a table with roughly 17,000 rows and 130 columns, I tracked only edited rows and switched to array payloads with gzip, reducing transfer size from 18 MB to about 2 MB. I replaced comparison of entire 65 MB SQL files in memory with line-by-line reading and per-table hashes.</span></li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>Verification and results</h4>
-            <ul class="duty-detail">
-              <li><b>145 baseline tables</b><span class="detail-sub">I imported the SVN baseline and checked intermediate data, server SQL, and build outputs for 145 tables. All matched.</span></li>
-              <li><b>Enum and XML regression check</b><span class="detail-sub">With no web edits, I compared full generated outputs across 203 sheets and found zero file differences. A trial edit changed only the three affected files.</span></li>
-              <li><b>Development use</b><span class="detail-sub">I verified the first two commits a planner made to the data and client repositories after editing and building in the web app. The largest table opened in about 3.5 seconds, and the commit window with table-level SQL comparisons opened in about 0.3 seconds.</span></li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </article>
-
-    <article class="deep collapsed" id="deep-chungbuk">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">04</span>
-        <div>
-          <h3 class="deep-title">Chungcheongbuk-do Education Office HR System <span class="deep-toggle-label">View details</span></h3>
-          <p class="deep-meta">UXIS, 2021.12 – 2022.07 (8 months)</p>
-          <p class="deep-context">HR administration system for education office staff, about 6,400–10,000 employees</p>
-          <div class="tags"><span>Java</span><span>Nexacro</span><span>MySQL</span><span>eGovFramework</span><span>Spring</span></div>
-        </div>
-        <span class="deep-chevron chev" aria-hidden="true"></span>
-      </header>
-      <div class="deep-grid">
-        <div class="deep-main">
-          <section class="deep-block">
-            <h4>Situation</h4>
-            <ul class="duty">
-              <li>Transfers for about 6,400–10,000 employees were decided manually: clerks collected submitted documents and calculated scores on paper or in Excel</li>
-              <li>HR records were kept as documents and had to be looked up by hand each time</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>How I found the problem</h4>
-            <ul class="duty">
-              <li>Breaking the manual spreadsheet workflow into score components showed that simple total-score automation could not correctly handle tied and duplicate scores</li>
-              <li>Personnel records and statistics were scattered across documents, which made it difficult to verify transfer results or understand movement by department</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>Task</h4>
-            <ul class="chips"><li>Score-based transfer algorithm</li><li>Unified HR records</li><li>Performance evaluation, surveys, statistics</li></ul>
-          </section>
-          <section class="deep-block">
-            <h4>How I solved it</h4>
-            <ol class="steps">
-              <li><b>Turn documents into scores and total them automatically</b><p>Designed a transfer algorithm that scores submitted documents by category, totals them automatically, and determines priority with a top-down sort.</p></li>
-              <li><b>Handle ties and overlapping scores separately</b><p>Implemented separate logic that automatically distinguishes tied and overlapping scores, cases that were hard to catch in Excel.</p></li>
-              <li><b>Unified HR records and statistics</b><p>Consolidated scattered HR records into one system for instant lookup, and built performance evaluation, survey, and statistics features.</p></li>
-            </ol>
-          </section>
-
-          <figure class="diagram">
-            <figcaption>Transfer decision algorithm</figcaption>
-            <ol class="pipe">
-              <li><b>Structure document data</b><span>Define scoring rules per category</span></li>
-              <li><b>Total scores automatically</b><span>Sum category scores</span></li>
-              <li><b>Determine priority</b><span>Top-down sort</span></li>
-              <li><b>Resolve exceptions</b><span>Separate ties and overlapping scores</span></li>
-            </ol>
-          </figure>
-
-          <section class="deep-block">
-            <h4>Result</h4>
-            <ul class="duty">
-              <li>Transfer decisions for 6,400–10,000 employees moved from paper and Excel to score-based automated processing</li>
-              <li>Scores no longer had to be checked step by step, so transfer decisions became faster</li>
-              <li>Statistics showed which departments see the most transfers and which are most preferred</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>Trade-offs and follow-up</h4>
-            <ul class="duty">
-              <li>For personnel decisions, explainability and exception handling mattered as much as speed, so standard ranking and tied or duplicate-score decisions were kept as separate steps that staff could review</li>
-              <li>The result was connected to evaluations, surveys, and statistics so departments with high movement and preferred placements could inform later decisions</li>
-            </ul>
-          </section>
-        </div>
-        <aside class="deep-side"><img src="images/충청북도.png" alt="Chungcheongbuk-do Education Office HR system" loading="lazy"></aside>
-      </div>
-    </article>
-
     <article class="deep collapsed" id="deep-cpp">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">05</span><div>
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">03</span><div>
         <h3 class="deep-title">C++ Network Game Server Learning Project <span class="deep-toggle-label">View details</span></h3><p class="deep-meta">Personal project, 2026.07 – present (5 months as of 2026.11)</p><p class="deep-context">Progresses from connection handling in v1–v6 to IOCP chat in v7 and a 20Hz game loop with grid AOI in v8</p>
         <p class="deep-team"><b>What is AOI?</b>AOI (Area of Interest) is the nearby information a player needs. Even with 4,000 connected players, someone with only 30 nearby needs updates for those 30. In v8, this means the current grid cell and its eight neighbors (3×3): players appear when they enter and disappear when they leave. The range follows grid cells rather than the screen or walls, so crowded areas still generate more updates.</p>
         <div class="tags"><span>C++20</span><span>CMake</span><span>Linux</span><span>Windows</span><span>epoll</span><span>IOCP</span><span>20Hz</span><span>AOI</span><span>Qt</span></div>
@@ -735,9 +545,56 @@
 <section class="deep-block"><h4>Trade-offs and follow-up</h4><ul class="duty"><li>These short same-PC loopback runs do not establish a production concurrency limit or internet latency. Crowded spawns and a one-minute run were additionally checked; longer runs, a separate load host, and real-network delay/loss remain follow-up checks.</li><li>v8 is Windows IOCP only. Unity client integration is being prepared; the server acknowledges input sequences, while client prediction/reconciliation, login, and persistence are later stages.</li></ul></section>
       </div></div>
     </article>
+    <div class="deep-more-label">Other projects</div>
+    <article class="deep collapsed" id="deep-myhome-data">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
+        <span class="deep-num">04</span>
+        <div>
+          <h3 class="deep-title">My Home game data editor and build tool <span class="deep-toggle-label">View details</span></h3>
+          <p class="deep-meta">Welcome to My Home · Development environment · Dec 1–2, 2026 (less than 1 month) · Separate engagement after leaving</p>
+          <p class="deep-context">A web workflow that connects editing, change review, building, deployment, and SVN commits for 203 sheets across 62 Excel files</p>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
+        </div>
+        <span class="deep-chevron chev" aria-hidden="true"></span>
+      </header>
+      <div class="deep-kpis">
+        <div class="stat-pair"><span class="stat-name">Build compatibility</span><span class="stat-value"><strong>Matching outputs for 145 tables</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">Large table transfer</span><span class="stat-value"><strong>18 MB → about 2 MB</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">First use</span><span class="stat-value"><strong>2 verified web commits</strong></span></div>
+      </div>
+      <div class="deep-grid no-side">
+        <div class="deep-main">
+          <section class="deep-block">
+            <h4>Context and ownership</h4>
+            <ul class="duty-detail">
+              <li><b>Even a single value change took too long</b><span class="detail-sub">As the game data grew, Excel files took longer to open, and the desktop build tool took a long time to regenerate outputs. Even changing one value meant waiting for the file to open, making the edit, and waiting for the build to finish.</span></li>
+              <li><b>Source spreadsheets and generated files drifted apart</b><span class="detail-sub">Planners edited Excel files locally, ran a desktop build tool to generate server SQL, client SQLite files, and code, then selected files to commit to SVN. Omitting generated files or editing them separately left the repository with inconsistent source data and outputs.</span></li>
+              <li><b>My role</b><span class="detail-sub">I owned requirements, backend and UI implementation, build and SVN integration, deployment to the development environment, verification, and user documentation. I used feedback from planners to refine editing and commit review.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Design and implementation</h4>
+            <ul class="duty-detail">
+              <li><b>Preserving build outputs</b><span class="detail-sub">I reused the existing build tool's Excel reader and writer to preserve number formats, empty cells, and line breaks. For enum and XML generators that read Excel directly, I supplied edited values while preserving blank rows and values outside the editor. I included a hash of the web data in the cache key so edited outputs were regenerated.</span></li>
+              <li><b>Concurrent editing and change history</b><span class="detail-sub">The editor validates types and composite keys. Cell-level optimistic locking and table version checks for row inserts and deletes prevent one save from overwriting another user's changes. Each save records previous and new values, and reverts use the same validation flow after a preview.</span></li>
+              <li><b>SVN updates and commit review</b><span class="detail-sub">I compared the SVN commit timestamp of the spreadsheet with the last import timestamp to detect changes and flag conflicts on web-edited sheets. The commit screen explains why files changed, shows cell-level diffs, and leaves files that could overwrite manual changes unchecked by default. Builds, updates, and commits share one lock for the SVN working copy.</span></li>
+              <li><b>Large tables and SQL diffs</b><span class="detail-sub">For a table with roughly 17,000 rows and 130 columns, I tracked only edited rows and switched to array payloads with gzip, reducing transfer size from 18 MB to about 2 MB. I replaced comparison of entire 65 MB SQL files in memory with line-by-line reading and per-table hashes.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Verification and results</h4>
+            <ul class="duty-detail">
+              <li><b>145 baseline tables</b><span class="detail-sub">I imported the SVN baseline and checked intermediate data, server SQL, and build outputs for 145 tables. All matched.</span></li>
+              <li><b>Enum and XML regression check</b><span class="detail-sub">With no web edits, I compared full generated outputs across 203 sheets and found zero file differences. A trial edit changed only the three affected files.</span></li>
+              <li><b>Development use</b><span class="detail-sub">I verified the first two commits a planner made to the data and client repositories after editing and building in the web app. The largest table opened in about 3.5 seconds, and the commit window with table-level SQL comparisons opened in about 0.3 seconds.</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </article>
     <article class="deep collapsed" id="deep-dameokja">
       <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">06</span>
+        <span class="deep-num">05</span>
         <div>
           <h3 class="deep-title">Dameokja <span class="deep-toggle-label">View details</span></h3>
           <p class="deep-meta">Kakao Tech Bootcamp team project, 2026.08 – present (4 months as of 2026.11)</p>
@@ -828,6 +685,79 @@
         </div>
       </div>
     </article>
+    <article class="deep collapsed" id="deep-chungbuk">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
+        <span class="deep-num">06</span>
+        <div>
+          <h3 class="deep-title">Chungcheongbuk-do Education Office HR System <span class="deep-toggle-label">View details</span></h3>
+          <p class="deep-meta">UXIS, 2021.12 – 2022.07 (8 months)</p>
+          <p class="deep-context">HR administration system for education office staff, about 6,400–10,000 employees</p>
+          <div class="tags"><span>Java</span><span>Nexacro</span><span>MySQL</span><span>eGovFramework</span><span>Spring</span></div>
+        </div>
+        <span class="deep-chevron chev" aria-hidden="true"></span>
+      </header>
+      <div class="deep-grid">
+        <div class="deep-main">
+          <section class="deep-block">
+            <h4>Situation</h4>
+            <ul class="duty">
+              <li>Transfers for about 6,400–10,000 employees were decided manually: clerks collected submitted documents and calculated scores on paper or in Excel</li>
+              <li>HR records were kept as documents and had to be looked up by hand each time</li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>How I found the problem</h4>
+            <ul class="duty">
+              <li>Breaking the manual spreadsheet workflow into score components showed that simple total-score automation could not correctly handle tied and duplicate scores</li>
+              <li>Personnel records and statistics were scattered across documents, which made it difficult to verify transfer results or understand movement by department</li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Task</h4>
+            <ul class="chips"><li>Score-based transfer algorithm</li><li>Unified HR records</li><li>Performance evaluation, surveys, statistics</li></ul>
+          </section>
+          <section class="deep-block">
+            <h4>How I solved it</h4>
+            <ol class="steps">
+              <li><b>Turn documents into scores and total them automatically</b><p>Designed a transfer algorithm that scores submitted documents by category, totals them automatically, and determines priority with a top-down sort.</p></li>
+              <li><b>Handle ties and overlapping scores separately</b><p>Implemented separate logic that automatically distinguishes tied and overlapping scores, cases that were hard to catch in Excel.</p></li>
+              <li><b>Unified HR records and statistics</b><p>Consolidated scattered HR records into one system for instant lookup, and built performance evaluation, survey, and statistics features.</p></li>
+            </ol>
+          </section>
+
+          <figure class="diagram">
+            <figcaption>Transfer decision algorithm</figcaption>
+            <ol class="pipe">
+              <li><b>Structure document data</b><span>Define scoring rules per category</span></li>
+              <li><b>Total scores automatically</b><span>Sum category scores</span></li>
+              <li><b>Determine priority</b><span>Top-down sort</span></li>
+              <li><b>Resolve exceptions</b><span>Separate ties and overlapping scores</span></li>
+            </ol>
+          </figure>
+
+          <section class="deep-block">
+            <h4>Result</h4>
+            <ul class="duty">
+              <li>Transfer decisions for 6,400–10,000 employees moved from paper and Excel to score-based automated processing</li>
+              <li>Scores no longer had to be checked step by step, so transfer decisions became faster</li>
+              <li>Statistics showed which departments see the most transfers and which are most preferred</li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Trade-offs and follow-up</h4>
+            <ul class="duty">
+              <li>For personnel decisions, explainability and exception handling mattered as much as speed, so standard ranking and tied or duplicate-score decisions were kept as separate steps that staff could review</li>
+              <li>The result was connected to evaluations, surveys, and statistics so departments with high movement and preferred placements could inform later decisions</li>
+            </ul>
+          </section>
+        </div>
+        <aside class="deep-side"><img src="images/충청북도.png" alt="Chungcheongbuk-do Education Office HR system" loading="lazy"></aside>
+      </div>
+    </article>
+
+
+
+
   </div>
 </section>
 
@@ -1018,7 +948,7 @@
               <li><b>MySQL version migration with source code fixes for compatibility and stability</b><span class="detail-sub">With MySQL 5.7 reaching end-of-life, an upgrade to 8.0 was required. Fixed the breaking changes (caching_sha2_password authentication, GROUP BY implicit sorting and ONLY_FULL_GROUP_BY, new reserved words such as rank and groups), updated source code, tested, and rolled out to Japan, global, and Taiwan first (July 2024) and Korea later (November 2024).</span></li>
               <li><b>Looker Studio data visualization dashboard to improve operations team efficiency</b><span class="detail-sub">Connected BigQuery with Looker Studio so game currency and log data could be checked at a glance on the dashboard, directly supporting the operations team's decision-making.</span></li>
               <li><b>On-call incident response: Japan server disk-full outage</b><span class="detail-sub">Responded to a late-night outage on the Japan server. Running df confirmed the disk was full due to accumulated log files, because the crontab-based log cleanup batch had been malfunctioning. Cleared old log files to restore the server, then audited and re-automated the batch job to prevent recurrence.</span></li>
-              <li><a href="#myhome-launch">Live launch, payment retries, and refund reconciliation</a></li>
+              <li><a href="#myhome-launch">Live launch, payment retries, and refund reconciliation (Nov–Dec 2026, separate engagement after leaving)</a></li>
               <li><a href="#deep-myhome-data">Web-based game data editor and build tool</a></li>
             </ul>
           </div>
@@ -1362,7 +1292,7 @@
           <div class="proj-detail-text">
             <ul class="duty-detail">
               <li><b>GPT (~97M params) and jamo-unit BPE tokenizer from scratch, with multi-stage training</b><span class="detail-sub">Implemented a tokenizer that decomposes Korean via NFD into jamo units and applies BPE. Designed a GPT decoder (CausalSelfAttention + MLP(GELU) + Pre-norm) from scratch, and built a staged training pipeline on kowikitext and AI Hub data: continuation, QA fine-tuning, span extraction, then DPO preference learning, with bf16 mixed precision and cosine LR decay.</span></li>
-              <li><b>BM25+FAISS hybrid RAG, LangGraph 4-graph pipeline, and Qwen3-1.7B in two modes</b><span class="detail-sub">Upgraded from TF-IDF to a BM25+FAISS hybrid retriever, improving routing accuracy from 73.3% to 82.7%. Built 4 LangGraph StateGraphs (SOP_GPT, Claude, Qwen BF16, Qwen Q4) using a node factory pattern. Integrated Qwen3-1.7B as both BF16 via Transformers+MPS and GGUF Q4_K_M via llama-cpp; benchmarked on 100 KorQuAD questions, Q4_K_M was 3.3× faster with a &lt;2%p accuracy gap.</span></li>
+              <li><b>BM25+FAISS hybrid RAG, LangGraph 4-graph pipeline, and Qwen3-1.7B in two modes</b><span class="detail-sub">Upgraded from TF-IDF to a BM25+FAISS hybrid retriever, improving routing accuracy from 73.3% to 82.7%. Built 4 LangGraph StateGraphs (SOP_GPT, Claude, Qwen BF16, Qwen Q4). Integrated Qwen3-1.7B as both BF16 via Transformers+MPS and GGUF Q4_K_M via llama-cpp; benchmarked on 100 KorQuAD questions, Q4_K_M was 3.3× faster.</span></li>
               <li><b>Claude Haiku auto routing, 4-panel comparison UI, and FastAPI SSE streaming</b><span class="detail-sub">Claude Haiku classifies each question as casual, factual, or general and routes it to the appropriate chain automatically. All 4 models (SOP_GPT, Claude, Qwen BF16, Qwen Q4) stream responses simultaneously in a 4-panel UI via FastAPI + SSE. Login is secured with PBKDF2-HMAC-SHA256, and conversation context persists across sessions via LangGraph MemorySaver (short-term) and JSON files (long-term).</span></li>
             </ul>
           </div>
@@ -1402,112 +1332,12 @@
     <div class="section-head">
       <div>
         <div class="section-label">AI workflow</div>
-        <h2 class="section-title">AI executes quickly; I control it with gates</h2>
+        <h2 class="section-title">I use AI output only after verifying it myself</h2>
       </div>
-      <p class="section-desc">I actively delegate design, implementation, debugging, and testing to AI, but its output never goes straight in. I define scope, permissions, and acceptance criteria first, then approve only results that pass document-to-code analysis, automated tests, and performance targets. This control model is organized into technique, intent, and cognition across Dameokja, Giftie, and the C++ server.</p>
+      <p class="section-desc">I set the scope and acceptance criteria myself, and AI output goes in only after I check it against real output and measurements. Here are two cases: numbers measured under different conditions, and an explanation that did not match the output.</p>
     </div>
 
-    <ol class="ai-flow">
-      <li><b>Rules and permissions</b><span>Limit scope, forbidden actions, and editable files</span></li>
-      <li><b>Acceptance criteria</b><span>Define output, tests, and performance targets first</span></li>
-      <li><b>Execute small</b><span>Split independent work and delegate in parallel</span></li>
-      <li><b>Analyze differences</b><span>Compare design docs, code, output, and rationale</span></li>
-      <li><b>Verify automatically</b><span>Static checks, regression tests, golden set, holdout</span></li>
-      <li><b>Approve and record</b><span>Accept only justified changes and keep the reason</span></li>
-    </ol>
-
-    <div class="ai-axis">
-      <div class="ai-axis-head"><span class="ai-axis-num">1</span><div><h3>Technique</h3><p>Before accepting AI-written code, I verify that it runs, does not break existing behavior, remains maintainable, and does not expose sensitive data or secrets.</p></div></div>
-      <div class="ai-cards">
-        <article class="ai-card">
-          <h4>Maintainability and requirements</h4>
-          <ul class="duty">
-            <li>Code is split by deployment target (API server and GPU inference server), so changing one side does not shake the other.</li>
-            <li>AI-written code follows the existing style and must pass static checks (ruff) before it goes in.</li>
-            <li>Before building Dameokja's AI, I wrote 8 design documents, got all of them approved, and built only within that scope.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>Checking that it works correctly</h4>
-          <ul class="duty">
-            <li>I wrote automated tests for core paths such as image classification, OCR, product-name matching, and error handling. All 144 tests—110 for the API and preprocessing server and 34 for the model-execution server—run after each code change to catch regressions.</li>
-            <li>Evaluation uses a hand-labeled golden set and a holdout untouched during tuning.</li>
-            <li>After an engine setting change I check that recognized text on 36 photos is unchanged; after a rule change I re-run other receipts.</li>
-            <li>Giftie exposes only two external APIs: image input and direct input. An automated test checks the published endpoint list so the internal recommendation API cannot be exposed again by mistake.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>Preparing for failures in production</h4>
-          <ul class="duty">
-            <li>I do not assume model responses always arrive in a valid format. After a missing comma in JSON stopped an entire analysis, I added response recovery and a regression test that reproduces the failure.</li>
-            <li>If the GPU server stops responding temporarily, the request retries only a limited number of times and then switches to manual input.</li>
-            <li>I compare AI-written deployment guides with the real startup procedure. When one guide started only the API server and omitted the model server (Ollama), I added the correct order and a check for each step.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>Security</h4>
-          <ul class="duty">
-            <li>Card and phone numbers on receipts are masked before anything is stored or logged.</li>
-            <li>Every AI server request except a single health check is authenticated with an internal API key, and photos are exchanged only through temporary storage URLs.</li>
-            <li>Secrets never go in code, and hard-to-undo actions such as git push are blocked for the AI by rule; I do them myself.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-
-    <div class="ai-axis">
-      <div class="ai-axis-head"><span class="ai-axis-num">2</span><div><h3>Intent</h3><p>I do not put all context into one prompt. A harness connects shared rules, role-specific contracts, task checklists, and verification commands so each AI worker reads only the instructions needed for its job.</p></div></div>
-      <div class="ai-cards">
-        <article class="ai-card">
-          <h4>An AI harness built from role-specific documents</h4>
-          <ul class="duty">
-            <li><b>Entry point:</b> <code>Agents.md</code> defines the project map, shared coding rules, forbidden actions, and which detailed documents to load, acting as the harness router.</li>
-            <li><b>Role contracts:</b> product requirements, architecture, API and data contracts, domain rules, UI/UX, security, operations, and test criteria live in separate documents. A backend worker prioritizes consistency and concurrency rules, an AI worker loads input/output and evaluation criteria, and a UI worker follows screen specifications.</li>
-            <li><b>Task-scoped context:</b> workers do not receive every document on every task. They load only the code and contracts connected to the current change, then pull in adjacent documents when a boundary is touched.</li>
-            <li><b>State and verification:</b> task checklists record not-started, in-progress, and verified states with evidence, while backend, frontend, data, and integration tests act as approval gates matched to the type of change.</li>
-            <li><b>Permission control:</b> exploration is read-only, implementation can edit only assigned files, and high-impact actions such as secret access, external transmission, and deployment are blocked or require my approval.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>A different working mode per project</h4>
-          <ul class="duty">
-            <li>The C++ server is for building my own skill, so the rule is that the AI never writes the code for me and only gives hints and reviews. I write the code; the AI points out bugs and design issues.</li>
-            <li>On Dameokja and Giftie I actively delegate implementation to AI, but first split requirements into small tasks with explicit acceptance criteria and assign only one feature or problem at a time.</li>
-            <li>Planning, exploration, implementation, and verification agents receive explicit roles and file ownership. Independent backend, AI, and UI work runs in parallel; each agent follows its role document, and shared types or API-boundary changes are checked again during integration.</li>
-            <li>I read AI-generated diffs and review whether business rules, concurrency, data consistency, and security boundaries remain intact.</li>
-            <li>Completion means passing unit, integration, and regression tests plus performance targets—not merely generating code. Failures are narrowed down and sent back through the loop.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>Documents as executable project state</h4>
-          <ul class="duty">
-            <li>On the C++ server each version's feedback is recorded with a status of "not applied, done, or kept on purpose". I changed the rules so the original note stays and "what was improved" accumulates beneath it.</li>
-            <li>On Dameokja, design documents and the experiment log are the starting point for the next task, so new sessions continue on the same standards.</li>
-            <li>When implementation changes, I update the related requirements, architecture, and API documents plus the task checklist. A new AI session can resume from current document state and remaining verification items without relying on chat history.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>Narrowing scope before delegating</h4>
-          <ul class="duty">
-            <li>On Giftie the AI had left three APIs, one of them a development-only recommendation API still exposed. I cut it to two (image input and direct input) and moved recommendation inside.</li>
-            <li>Defining one format for typed and photo input up front let the team split records, schedules, alerts, and recommendations.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-
-    <div class="ai-axis">
-      <div class="ai-axis-head"><span class="ai-axis-num">3</span><div><h3>Cognition</h3><p>I accept AI-made work only when I can explain why it is built that way, how it behaves, and where it breaks. These are real cases where I did not take the AI's result at face value.</p></div></div>
-      <div class="ai-cases">
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">C++ server</span><span class="incident-when">Understanding behavior</span></div>
-          <h3>When v1 looked like it served two clients at once</h3>
-          <dl>
-            <div><dt>What the AI did</dt><dd>While building the architecture comparison GUI, it showed each message in the shared chat the moment it was sent.</dd></div>
-            <div><dt>What I caught</dt><dd>v1 handles one client at a time, so the second client's message must not be processed while the first is connected. The screen was showing data that had only reached the OS buffer, not what the server processed.</dd></div>
-            <div><dt>Result</dt><dd>Messages now appear only when the server's echo comes back, so v1's waiting is visible. The [CHAT] tag in individual views also suggested broadcasting, so it was removed and the description now says replies are only collected for display.</dd></div>
-          </dl>
-        </article>
+    <div class="ai-cases is-pair">
         <article class="incident">
           <div class="incident-top"><span class="incident-game">C++ server</span><span class="incident-when">Fair comparison</span></div>
           <h3>Comparing 200 clients on Windows with 2,000 on Linux</h3>
@@ -1515,15 +1345,6 @@
             <div><dt>What the AI did</dt><dd>It placed a 2,000-client Linux epoll run next to a 200-client Windows IOCP run.</dd></div>
             <div><dt>What I caught</dt><dd>Different conditions read as "epoll handles 10x more". One run was a load test, the other only a functional check.</dd></div>
             <div><dt>Result</dt><dd>The two numbers are not used as a performance comparison, and Windows was re-measured in steps starting from 500 burst connections. Published numbers always come with the environment and limits (such as the ephemeral port range).</dd></div>
-          </dl>
-        </article>
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">Dameokja</span><span class="incident-when">Predicting risk</span></div>
-          <h3>"If short names are excluded, won't watermelon break too?"</h3>
-          <dl>
-            <div><dt>What the AI did</dt><dd>To stop short names from matching by accident (for example, "Kiss-Zec" being matched to the snack "Zec"), it excluded short names from similar-name search.</dd></div>
-            <div><dt>What I caught</dt><dd>I pointed out up front that genuinely short ingredients like "watermelon" (수박) would also stop matching, and it did disappear from results.</dd></div>
-            <div><dt>Result</dt><dd>30 fruits, 14 vegetables, rice, and beans were registered directly, keeping the false matches blocked while common ingredients are found again.</dd></div>
           </dl>
         </article>
         <article class="incident">
@@ -1535,26 +1356,6 @@
             <div><dt>Result</dt><dd>The missing item was split out and traced stage by stage: whether OCR failed to read it or the AI model did not select it.</dd></div>
           </dl>
         </article>
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">Dameokja</span><span class="incident-when">Understanding structure</span></div>
-          <h3>Not stopping at "it accumulates", going down to memory structure</h3>
-          <dl>
-            <div><dt>What the AI did</dt><dd>It explained the crashes as "the number of processed photos piles up".</dd></div>
-            <div><dt>What I caught</dt><dd>Accumulation alone did not explain the size, so I kept asking until it was clear the OCR engine reserves new memory for each image size and never returns it.</dd></div>
-            <div><dt>Result</dt><dd>Turning off only that feature let all 36 photos pass (1.5GB normally, 3.2GB peak); rebuilding the engine stays only as a safety net.</dd></div>
-          </dl>
-        </article>
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">Dameokja</span><span class="incident-when">Docs vs. code</span></div>
-          <h3>Automating the reasoning check when docs and code differ</h3>
-          <dl>
-            <div><dt>What the AI did</dt><dd>The architecture document said "one worker handles everything".</dd></div>
-            <div><dt>Automated check</dt><dd>When the implementation differs from the document, the AI now identifies the changed area and explains why it diverged, together with its impact on requirements, tests, and measured results.</dd></div>
-            <div><dt>Approval rule</dt><dd>If the rationale is sound and the implementation satisfies requirements and tests, the code stays and the document is updated. If the evidence is weak or the change violates intent, the code or document is revised and verification runs again.</dd></div>
-            <div><dt>Result</dt><dd>Here, two workers sharing the load inside one process matched the intended behavior and performance criteria, so the implementation stayed and the architecture document was automatically updated to reflect the code.</dd></div>
-          </dl>
-        </article>
-      </div>
     </div>
   </div>
 </section>

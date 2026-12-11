@@ -6,7 +6,7 @@
 <title>박상욱 | 게임 서버 / 백엔드 개발자 포트폴리오</title>
 <meta name="description" content="게임 서버와 백엔드 개발자 박상욱의 포트폴리오입니다. 라이브 모바일 게임 5종의 서버 개발과 운영, 성능 개선 사례를 정리했습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="style.css?v=20261122f">
+<link rel="stylesheet" href="style.css?v=20261211b">
 <script>
   (() => {
     const storageKey = 'portfolio_analytics_opt_out';
@@ -53,7 +53,6 @@
       <li><a href="#introduce">소개</a></li>
       <li><a href="#skills">기술</a></li>
       <li><a href="#career">경력</a></li>
-      <li><a href="#impact">성과</a></li>
       <li><a href="#highlights">대표 프로젝트</a></li>
       <li><a href="#incidents">장애 대응</a></li>
       <li><a href="#career-detail">프로젝트 목록</a></li>
@@ -71,20 +70,32 @@
       <div class="hero-kicker">
         <b>게임 서버 / 백엔드 개발자</b>
         <span class="sep" aria-hidden="true"></span>
-        <span>경력 4년, 라이브 게임 5종 운영</span>
+        <span>경력 4년 5개월 · 라이브 게임 5종 · 한국, 일본, 대만, 영미권</span>
       </div>
-      <h1>보이지 않는 곳에서 서비스의 안정성을 만듭니다.</h1>
-      <p class="hero-intro">한국, 일본, 대만, 영미권에서 운영되는 모바일 게임 서버를 맡아 로그인 병목과 랭킹 조회 지연, 결제 오류를 원인부터 찾아 구조를 개선해 해결했습니다.</p>
+      <h1>라이브 게임 5종의 서버 개발과 운영을 맡은 백엔드 개발자 박상욱입니다.</h1>
+      <p class="hero-intro">로그인 병목, 실시간 채널 분산, 결제·지급 정합성을 원인부터 찾아 구조로 개선했습니다.</p>
+      <ul class="hero-metrics" aria-label="대표 성과">
+        <li>
+          <span class="hm-label">로그인 처리 시간</span>
+          <span class="hm-value"><s>30초~3분</s><span class="sr-only">에서</span> 10~30초</span>
+          <span class="hm-cond">코코마인 라이브, 접속이 몰릴 때 · 락 경합 축소와 병렬 처리 전후</span>
+        </li>
+        <li>
+          <span class="hm-label">랭킹 조회 시간</span>
+          <span class="hm-value"><s>10~20초</s><span class="sr-only">에서</span> 1~2초</span>
+          <span class="hm-cond">코코마인 산리오 캐릭터즈 라이브 · Redis 캐싱과 페이징 전환 전후</span>
+        </li>
+        <li>
+          <span class="hm-label">결제 오류</span>
+          <span class="hm-value"><s>하루 4~5건</s><span class="sr-only">에서</span> 1~2주에 1건</span>
+          <span class="hm-cond">놀러와, 마이홈 4개 권역 라이브 · 결제 상태별 처리 적용 전후</span>
+        </li>
+      </ul>
       <div class="hero-actions">
-        <a href="#highlights" class="btn-primary">대표 프로젝트 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        <a href="#highlights" class="btn-primary">대표 사례 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
         <a href="https://github.com/1sanguk" target="_blank" rel="noopener" class="text-link">github.com/1sanguk</a>
+        <a href="mailto:1sanguk@naver.com" class="text-link">1sanguk@naver.com</a>
       </div>
-      <dl class="hero-facts">
-        <div><dt>지원 분야</dt><dd>게임 서버 개발, 서버/백엔드 개발</dd></div>
-        <div><dt>경력</dt><dd>4년</dd></div>
-        <div><dt>운영 게임</dt><dd>모바일 게임 5종</dd></div>
-        <div><dt>운영 권역</dt><dd>한국, 일본, 대만, 영미권</dd></div>
-      </dl>
     </div>
 
     <div class="hero-phones">
@@ -108,7 +119,7 @@
   <div class="wrap intro-grid">
     <div>
       <div class="section-label">소개</div>
-      <h2 class="section-title">표면의 증상보다 구조를 고칩니다.</h2>
+      <h2 class="section-title">문제가 어디서 시작됐는지 끝까지 따라갑니다.</h2>
     </div>
     <div class="intro-body">
       <p>게임 서버와 백엔드 개발자로 4년간 근무하며, 유지보수와 신규 개발을 넘어 성능 최적화, 운영 인프라 구축, 실시간 서버 설계까지 폭넓은 실무를 경험했습니다. 한국, 일본, 대만, 영미권 4개 권역에서 운영되는 실서비스를 직접 담당하면서 로그인 병목 해소, Redis 기반 랭킹 전환, 채팅 서버 신규 구축, 결제 안정화, DB 마이그레이션 등 서비스 안정성과 성능에 직결되는 문제들을 발견하고 끝까지 해결해 왔습니다.</p>
@@ -124,55 +135,32 @@
         <div class="section-label">활용 능력</div>
         <h2 class="section-title">다뤄 온 기술</h2>
       </div>
-      <p class="section-desc">사용 기간은 실무, 개인 프로젝트, 교육 및 학습 경험을 포함합니다. 막대는 숙련도를 상, 중상, 중, 중하, 하의 5단계로 나타냅니다.</p>
+      <p class="section-desc">라이브 서비스에서 쓴 실무 기술과 개인·팀 프로젝트로 익히는 기술을 나눴습니다.</p>
     </div>
-    <div class="skills-grid">
-      <div class="skill-col">
-        <h3>백엔드 언어</h3>
-        <div class="skill-row"><span class="skill-name">Java</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="숙련도 중상"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">5년</span></span></div>
-        <div class="skill-row"><span class="skill-name">JavaScript</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="숙련도 중상"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-        <div class="skill-row"><span class="skill-name">C#</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">PHP</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Python</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Node.js</span><span class="skill-meta"><span class="meter" data-level="2" role="img" aria-label="숙련도 중하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Go</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1.5년</span></span></div>
-        <div class="skill-row"><span class="skill-name">C</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">C++</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
+    <div class="exp-grid">
+      <div class="exp-group">
+        <h3>실무 핵심 <span>라이브 서비스와 업무 시스템에서 직접 구현·운영</span></h3>
+        <dl class="exp-list">
+          <div><dt>Go</dt><dd>TCP(protobuf) 실시간 서버, 광장·빌리지·채팅·지적도 서버 개발, 채널 풀 분산·자동 증설<small>코코마인, 코코마인 산리오 캐릭터즈</small></dd></div>
+          <div><dt>C#</dt><dd>WebSocket 게임 서버의 로그인 락 경합 개선, ASP.NET Core Blazor 운영툴·어드민<small>코코마인, 코코마인 산리오 캐릭터즈</small></dd></div>
+          <div><dt>Java · Spring</dt><dd>4개 권역 게임 서버 유지보수와 결제 재시도 정합성 설계, Spring·eGovFramework 공공 SI 백엔드<small>놀러와, 마이홈 / UXIS</small></dd></div>
+          <div><dt>MySQL</dt><dd>5.7에서 8.0으로 4개 권역 순차 전환, 인덱스와 DB 커넥션 풀 보완<small>놀러와, 마이홈, 코코마인</small></dd></div>
+          <div><dt>Redis</dt><dd>랭킹 조회를 Redis 캐싱과 페이징으로 전환 (10~20초에서 1~2초), 세션 키 관리<small>코코마인 산리오 캐릭터즈, 코코마인</small></dd></div>
+          <div><dt>AWS · Linux</dt><dd>AWS 알람 26개와 Google Chat 알림 연동, 7개 계정 비용 점검, AWS 인프라를 자체 Linux 서버로 전환<small>놀러와, 마이홈, 걸글로브, 유미의 세포들</small></dd></div>
+          <div><dt>BigQuery · Looker Studio</dt><dd>서버 로그 통계와 운영 대시보드<small>놀러와, 마이홈, 코코마인 산리오 캐릭터즈</small></dd></div>
+          <div><dt>Python · PHP</dt><dd>게임 서버 유지보수, 어드민 통계와 재화 흐름 통계 기능<small>걸글로브(Python), 유미의 세포들(PHP)</small></dd></div>
+        </dl>
       </div>
-      <div class="skill-col">
-        <h3>데이터베이스</h3>
-        <div class="skill-row"><span class="skill-name">MySQL</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="숙련도 중상"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">5년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Google BigQuery</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Redis</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1.5년</span></span></div>
-        <div class="skill-row"><span class="skill-name">MSSQL</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Oracle</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-        <div class="skill-row"><span class="skill-name">PostgreSQL</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-      </div>
-      <div class="skill-col">
-        <h3>서버 / 인프라</h3>
-        <div class="skill-row"><span class="skill-name">AWS</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Apache</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Express</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">IIS</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">SSL</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Tomcat</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-      </div>
-      <div class="skill-col">
-        <h3>프레임워크 / 협업툴</h3>
-        <div class="skill-row"><span class="skill-name">GitHub</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="숙련도 중상"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">5년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Spring Framework</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="숙련도 중상"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-        <div class="skill-row"><span class="skill-name">eGovFramework</span><span class="skill-meta"><span class="meter" data-level="4" role="img" aria-label="숙련도 중상"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-        <div class="skill-row"><span class="skill-name">SVN</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">3년</span></span></div>
-        <div class="skill-row"><span class="skill-name">ASP.NET Core</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Spring Boot</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">Nexacro</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">React Native</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-      </div>
-      <div class="skill-col">
-        <h3>ETC</h3>
-        <div class="skill-row"><span class="skill-name">Looker Studio</span><span class="skill-meta"><span class="meter" data-level="3" role="img" aria-label="숙련도 중"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">2년</span></span></div>
-        <div class="skill-row"><span class="skill-name">OKTA SSO</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
-        <div class="skill-row"><span class="skill-name">PWA</span><span class="skill-meta"><span class="meter" data-level="1" role="img" aria-label="숙련도 하"><i></i><i></i><i></i><i></i><i></i></span><span class="skill-years">1년</span></span></div>
+      <div class="exp-group is-learning">
+        <h3>학습·프로젝트 <span>실서비스 경험과 구분해 적습니다</span></h3>
+        <dl class="exp-list">
+          <div><dt>C++</dt><dd>개인 학습 프로젝트에서 IOCP, 20Hz 게임 루프, 격자 AOI를 v1~v8로 단계별 구현·측정<small>C++ 네트워크 게임 서버</small></dd></div>
+          <div><dt>AI 서비스</dt><dd>PP-OCRv5와 FastAPI 기반 사진 인식 파이프라인 설계·구현, 평가 기준과 자동 테스트<small>다먹자 (카카오테크 부트캠프 팀 프로젝트)</small></dd></div>
+        </dl>
+        <div class="exp-other">
+          <h4>그 밖에 사용한 기술</h4>
+          <p>JavaScript, Node.js·WebRTC, MSSQL, Oracle, PostgreSQL, Apache, Tomcat, IIS, Express, Nexacro, React Native, OKTA SSO, PWA, SVN, GitHub</p>
+        </div>
       </div>
     </div>
   </div>
@@ -209,40 +197,8 @@
           <div class="cc-entry"><span class="period">2023.04 ~ 2023.08 (5개월)</span><b>㈜유시스</b><span class="sub">개발 매니저(프리랜서)<br>SW개발과 서버개발</span></div>
         </div>
         <div class="career-col is-skywalk" style="--w:43.33%">
-          <div class="cc-entry"><span class="period">2024.01 ~ 2026.02 (2년 2개월)</span><b>㈜스카이워크</b><span class="sub">서버 개발 사원<br>게임 서버 콘텐츠 개발과 유지보수</span></div>
+          <div class="cc-entry"><span class="period">2024.01 ~ 2026.02 (2년 2개월)</span><b>㈜스카이워크</b><span class="sub">서버 개발 사원<br>게임 서버 콘텐츠 개발과 유지보수</span><span class="cc-note">퇴사 후 2026.11~12, 놀러와 마이홈 라이브 런칭과 기획 데이터 도구 개발을 별도로 맡았습니다.</span></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section impact reveal" id="impact">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <div class="section-label">성과</div>
-        <h2 class="section-title">'빨라졌다'가 아니라 숫자로 증명했습니다</h2>
-      </div>
-      <p class="section-desc">실제 이용자가 겪던 지연과 운영 리스크를 우선순위로 삼아, 증상이 아니라 구조를 고쳤습니다.</p>
-    </div>
-    <div class="metrics">
-      <div class="metric">
-        <span class="metric-label">로그인 처리 시간</span>
-        <span class="metric-before"><span class="sr-only">기존 </span>30초~3분</span>
-        <span class="metric-after"><span class="sr-only">개선 후 </span>10~30초</span>
-        <span class="metric-note">코코마인, 락 경합 축소와 병렬 처리</span>
-      </div>
-      <div class="metric">
-        <span class="metric-label">랭킹 조회 시간</span>
-        <span class="metric-before"><span class="sr-only">기존 </span>10~20초</span>
-        <span class="metric-after"><span class="sr-only">개선 후 </span>1~2초</span>
-        <span class="metric-note">코코마인 산리오 캐릭터즈, Redis 캐싱과 페이징</span>
-      </div>
-      <div class="metric">
-        <span class="metric-label">결제 오류 발생</span>
-        <span class="metric-before"><span class="sr-only">기존 </span>하루 4~5건</span>
-        <span class="metric-after"><span class="sr-only">개선 후 </span>1~2주에 1건</span>
-        <span class="metric-note">놀러와, 마이홈, 재시도 정합성 설계</span>
       </div>
     </div>
   </div>
@@ -317,40 +273,13 @@
   </div>
 </section>
 
-<section class="section reveal" id="case">
-  <div class="wrap">
-    <div class="case">
-      <div>
-        <div class="section-label">대표 사례 / 코코마인</div>
-        <h2 class="case-title">동시 접속이 늘수록 드러나던 병목을 구조로 풀었습니다.</h2>
-        <dl class="case-steps">
-          <div class="case-step"><dt>문제</dt><dd>로그인 API마다 걸린 락이 모든 유저의 요청을 한 줄로 세워, 접속이 몰리면 대기가 길어졌습니다.</dd></div>
-          <div class="case-step"><dt>해결</dt><dd>요청 전체를 막던 락 경합을 줄이고 서로 영향을 주지 않는 작업을 분리해 병렬로 처리했습니다. DB 커넥션 풀과 누락된 인덱스도 보완했습니다.</dd></div>
-          <div class="case-step is-result"><dt>결과</dt><dd>로그인은 30초~3분에서 10~30초로, 아이템과 랭킹 데이터 처리는 5~15초에서 2~6초로 줄었습니다.</dd></div>
-        </dl>
-      </div>
-      <div>
-        <ol class="flow" aria-label="코코마인 요청 처리 구조">
-          <li class="is-changed"><b>LOGIN</b><span>락 경합 축소</span></li>
-          <li class="is-changed"><b>SESSION</b><span>동시 요청 분리</span></li>
-          <li class="is-changed"><b>CHANNEL POOL</b><span>최소 부하 배치, 자동 증설</span></li>
-          <li class="is-changed"><b>REDIS</b><span>랭킹 실시간 반영</span></li>
-          <li class="is-changed"><b>MYSQL</b><span>영속 데이터, 인덱스 보강</span></li>
-        </ol>
-        <p class="flow-legend"><i aria-hidden="true"></i>로그인은 기존 구조의 병목을 개선했고, 채널 풀 분산 구조는 새로 설계했습니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section reveal" id="highlights">
   <div class="wrap">
     <div class="section-head">
       <div>
         <div class="section-label">대표 프로젝트</div>
-        <h2 class="section-title">문제를 끝까지 따라간 여섯 가지 프로젝트</h2>
+        <h2 class="section-title">문제를 끝까지 따라간 대표 사례</h2>
       </div>
-      <p class="section-desc">상황, 과제, 해결 과정, 결과를 순서대로 풀었습니다. 구조가 바뀐 지점은 도식으로 함께 정리했고, 제목을 누르면 접을 수 있습니다.</p>
     </div>
 
     <article class="deep collapsed" id="deep-cocomine">
@@ -471,13 +400,12 @@
         <aside class="deep-side"><img src="images/코코마인.png" alt="코코마인 게임 화면" loading="lazy"></aside>
       </div>
     </article>
-
     <article class="deep collapsed" id="deep-myhome">
       <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
         <span class="deep-num">02</span>
         <div>
           <h3 class="deep-title">놀러와, 마이홈 <span class="deep-toggle-label">자세히 보기</span></h3>
-          <p class="deep-meta">SKYWALK, 2024.01 ~ 2026.02 (2년 2개월)</p>
+          <p class="deep-meta">SKYWALK, 2024.01 ~ 2026.02 (2년 2개월) · 2026.11~12 라이브 런칭은 퇴사 후 별도로 맡은 업무</p>
           <p class="deep-context">라이프스타일 시뮬레이션 SNG, 한국/일본/대만/영미권 4개 권역 운영, 가입자 20만+, 동접 200~2,000명</p>
           <div class="tags"><span>Java</span><span>MySQL</span><span>BigQuery</span><span>AWS</span><span>Looker Studio</span></div>
         </div>
@@ -549,7 +477,7 @@
             </ul>
           </section>
           <section class="deep-block" id="myhome-launch">
-            <h4>라이브 런칭과 운영 안정화 · 2026.11~12</h4>
+            <h4>라이브 런칭과 운영 안정화 · 2026.11~12 <span class="after-note">퇴사 후 별도로 맡은 업무</span></h4>
             <ul class="duty-detail">
               <li><b>런칭 부하와 장애 복구</b><span class="detail-sub">런칭 직후 동시 접속이 약 100명에서 1,000명 이상으로 늘면서 게임 서버 CPU가 99%에 도달했습니다. 게임 서버 2대를 추가하고 로드밸런서와 세션 서버에 정상 등록되는 것을 확인했습니다. 세션 서버 힙을 256MB에서 2GB로 올려 당시의 GC 과부하를 완화했고, Aurora 페일오버 중 발생한 약 3분의 로그인 장애는 소셜 서비스 재시작으로 복구했습니다.</span></li>
               <li><b>운영 자동화와 로그 보존</b><span class="detail-sub">CPU·GC·DB·5xx 모니터링을 구성하고 AWS 알람 26개와 RDS·디스크 등 운영 이벤트를 Google Chat에 연동했습니다. 서버 5대의 로그 백업 절차를 통일하고, 서비스 중지·재시작·배포 검증과 평일 아침 점검 및 결과 보고를 자동화했습니다.</span></li>
@@ -562,126 +490,8 @@
         <aside class="deep-side"><img src="images/놀러와마이홈.png" alt="놀러와, 마이홈 게임 화면" loading="lazy"></aside>
       </div>
     </article>
-
-    <article class="deep collapsed" id="deep-myhome-data">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">03</span>
-        <div>
-          <h3 class="deep-title">마이홈 기획 데이터 편집·빌드 도구 <span class="deep-toggle-label">자세히 보기</span></h3>
-          <p class="deep-meta">놀러와, 마이홈 · 개발 환경 도구 · 2026.12.01~12.02 (1개월 미만)</p>
-          <p class="deep-context">엑셀 62개 파일·203개 시트의 편집, 변경 비교, 빌드·배포, SVN 커밋을 웹으로 연결</p>
-          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
-        </div>
-        <span class="deep-chevron chev" aria-hidden="true"></span>
-      </header>
-      <div class="deep-kpis">
-        <div class="stat-pair"><span class="stat-name">빌드 호환성</span><span class="stat-value"><strong>145개 테이블 산출물 일치</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">대형 표 전송량</span><span class="stat-value"><strong>18MB → 약 2MB</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">실사용 확인</span><span class="stat-value"><strong>첫 웹 커밋 2건</strong></span></div>
-      </div>
-      <div class="deep-grid no-side">
-        <div class="deep-main">
-          <section class="deep-block">
-            <h4>상황과 담당 범위</h4>
-            <ul class="duty-detail">
-              <li><b>값 하나를 수정하는 데도 오래 걸리는 작업 흐름</b><span class="detail-sub">기획 데이터가 늘면서 엑셀 파일을 여는 데 시간이 오래 걸렸고, 데스크톱 빌드 도구로 산출물을 만드는 데도 시간이 많이 들었습니다. 값 하나를 바꾸는 작업도 파일을 열고 수정한 뒤 빌드가 끝날 때까지 기다려야 해 오래 걸렸습니다.</span></li>
-              <li><b>엑셀과 산출물이 어긋나는 문제</b><span class="detail-sub">기획자가 PC에서 엑셀을 수정한 뒤 데스크톱 빌드 도구로 서버 SQL, 클라이언트 SQLite 파일과 코드를 생성하고 SVN에 직접 커밋했습니다. 엑셀만 올라가거나 결과 파일만 별도로 수정되면 저장소의 원본과 결과가 달라졌습니다.</span></li>
-              <li><b>직접 맡은 범위</b><span class="detail-sub">요구사항 정리, 백엔드와 화면 구현, 빌드·SVN 연동, 개발 서버 배포, 검증과 사용자 문서까지 맡았습니다. 기획자 피드백을 받아 표 편집과 커밋 검토 흐름을 개선했습니다.</span></li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>설계와 구현</h4>
-            <ul class="duty-detail">
-              <li><b>기존 빌드 결과 유지</b><span class="detail-sub">기존 빌드 툴의 엑셀 읽기·쓰기 로직을 재사용해 숫자 서식, 빈 셀, 줄바꿈의 해석을 맞췄습니다. 원본 엑셀을 직접 읽던 enum·XML 경로에는 웹에서 변경한 값만 전달하고, 빈 행과 편집 대상 외 값은 보존했습니다. 웹 값이 바뀌면 관련 결과를 다시 생성하도록 캐시 키에 데이터 해시를 포함했습니다.</span></li>
-              <li><b>동시 편집과 변경 이력</b><span class="detail-sub">표 편집 시 타입과 복합 키를 검증하고, 셀 단위 낙관적 잠금과 행 추가·삭제 시 테이블 버전 검사로 동시 수정의 덮어쓰기를 막았습니다. 이전 값과 새 값을 저장 단위로 기록하고, 되돌리기도 미리보기 후 동일한 검증을 거치도록 했습니다.</span></li>
-              <li><b>SVN 갱신과 커밋 판단</b><span class="detail-sub">엑셀의 SVN 커밋 시간과 웹에 마지막으로 불러온 시간을 비교해 새 원본을 반영하고 웹에서 수정한 시트에는 충돌을 표시했습니다. 파일별 변경 이유와 셀 단위 비교를 표시하고, 수동으로 수정된 산출물을 덮어쓸 수 있는 파일은 기본 커밋 선택에서 제외했습니다. 빌드·업데이트·커밋은 같은 SVN 작업본에 동시에 접근하지 않도록 제어했습니다.</span></li>
-              <li><b>대형 표와 SQL 비교</b><span class="detail-sub">약 1만 7천 행·130열 표는 변경 행만 추적하고 배열 전송과 gzip을 적용해 전송량을 18MB에서 약 2MB로 줄였습니다. 약 65MB의 SQL 비교는 파일을 한꺼번에 메모리에 올리는 방식에서 줄 단위 읽기와 테이블별 해시 비교로 바꿨습니다.</span></li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>검증과 결과</h4>
-            <ul class="duty-detail">
-              <li><b>기준 데이터 145개 테이블</b><span class="detail-sub">SVN 기준으로 적재한 테이블 145개를 대상으로 중간 파일 내용, 서버 SQL, 빌드 산출물을 비교해 모두 일치하는 것을 확인했습니다.</span></li>
-              <li><b>enum·XML 경로 회귀 확인</b><span class="detail-sub">웹 수정이 없는 상태에서 203개 시트의 전체 생성 결과를 비교해 파일 차이가 0건임을 확인했습니다. 시험 편집 시에는 영향이 있는 파일 3개만 바뀌었습니다.</span></li>
-              <li><b>개발 환경 실사용</b><span class="detail-sub">기획자가 웹에서 수정하고 빌드한 뒤 Data와 클라이언트 저장소에 올린 첫 커밋 2건을 확인했습니다. 가장 큰 표는 약 3.5초에 열렸고, 테이블별 SQL 비교 결과가 포함된 커밋 화면은 약 0.3초에 열렸습니다.</span></li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </article>
-
-    <article class="deep collapsed" id="deep-chungbuk">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">04</span>
-        <div>
-          <h3 class="deep-title">충청북도교육청 인사관리 시스템 <span class="deep-toggle-label">자세히 보기</span></h3>
-          <p class="deep-meta">UXIS, 2021.12 ~ 2022.07 (8개월)</p>
-          <p class="deep-context">교육공무직원 인사 행정 시스템, 대상 인원 약 6,400~10,000명</p>
-          <div class="tags"><span>Java</span><span>Nexacro</span><span>MySQL</span><span>eGovFramework</span><span>Spring</span></div>
-        </div>
-        <span class="deep-chevron chev" aria-hidden="true"></span>
-      </header>
-      <div class="deep-grid">
-        <div class="deep-main">
-          <section class="deep-block">
-            <h4>상황</h4>
-            <ul class="duty">
-              <li>6,400~10,000명 규모의 교육공무직원 전보(인사이동)를 담당 공무원이 제출 서류를 직접 받아 수기와 엑셀로 점수를 계산해 판별했습니다</li>
-              <li>인사기록은 문서로 보관돼 필요할 때마다 찾아봐야 했습니다</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>문제를 발견한 과정</h4>
-            <ul class="duty">
-              <li>기존 수기·엑셀 판별 흐름을 항목별로 나누면서 점수 합산만 자동화해서는 동점자와 중복 점수를 정확히 처리할 수 없다는 예외를 확인했습니다</li>
-              <li>인사기록과 통계가 문서마다 흩어져 있어 전보 결과를 다시 확인하거나 부서별 이동 현황을 파악하기 어렵다는 점도 함께 정리했습니다</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>과제</h4>
-            <ul class="chips"><li>전보 점수제 기반 자동 판별 알고리즘</li><li>인사기록 통합</li><li>근무성적평정, 설문, 통계</li></ul>
-          </section>
-          <section class="deep-block">
-            <h4>해결 과정</h4>
-            <ol class="steps">
-              <li><b>서류 데이터를 점수로 바꾸고 자동 집계</b><p>수기와 엑셀로 취합하던 서류 데이터를 항목별로 점수화해 자동으로 집계하고, top-down 정렬로 우선순위를 판별하는 전보 알고리즘을 설계했습니다.</p></li>
-              <li><b>동점자와 중복 점수를 따로 판별</b><p>엑셀로는 잡아내기 까다로웠던 동점자와 중복 점수 케이스를 프로그램이 자동으로 구분하는 판별 로직을 별도로 구현했습니다.</p></li>
-              <li><b>인사기록 통합과 통계</b><p>문서로 흩어져 있던 인사기록을 하나로 통합해 한 번에 조회할 수 있게 했고, 근무성적평정, 설문조사, 통계 기능을 개발했습니다.</p></li>
-            </ol>
-          </section>
-
-          <figure class="diagram">
-            <figcaption>전보 판별 알고리즘 흐름</figcaption>
-            <ol class="pipe">
-              <li><b>서류 데이터 구조화</b><span>항목별 점수 기준 정리</span></li>
-              <li><b>점수 자동 집계</b><span>항목 점수를 합산</span></li>
-              <li><b>우선순위 판별</b><span>top-down 정렬</span></li>
-              <li><b>예외 판별</b><span>동점자와 중복 점수 분리</span></li>
-            </ol>
-          </figure>
-
-          <section class="deep-block">
-            <h4>결과</h4>
-            <ul class="duty">
-              <li>6,400~10,000명 규모의 인사이동 판별을 수기와 엑셀에서 점수 기반 자동 처리로 전환</li>
-              <li>점수를 매길 때마다 과정을 일일이 확인할 필요가 없어져 인사이동 판단이 빨라짐</li>
-              <li>통계로 이동이 많은 부서와 선호 부서를 파악할 수 있게 됨</li>
-            </ul>
-          </section>
-          <section class="deep-block">
-            <h4>고민과 후속 개선</h4>
-            <ul class="duty">
-              <li>인사 판별은 속도만큼 결과의 근거와 예외 처리가 중요해, 일반 점수 순위와 동점·중복 판별을 분리해 담당자가 결과를 다시 확인할 수 있게 구성했습니다</li>
-              <li>판별 결과를 일회성으로 끝내지 않고 근무성적평정·설문·통계와 연결해 이동이 많은 부서와 선호 부서를 이후 인사 판단에 활용할 수 있게 했습니다</li>
-            </ul>
-          </section>
-        </div>
-        <aside class="deep-side"><img src="images/충청북도.png" alt="충청북도교육청 교육공무직원 인사관리시스템" loading="lazy"></aside>
-      </div>
-    </article>
-
     <article class="deep collapsed" id="deep-cpp">
-      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">05</span><div>
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false"><span class="deep-num">03</span><div>
         <h3 class="deep-title">C++ 네트워크 게임 서버 학습 프로젝트 <span class="deep-toggle-label">자세히 보기</span></h3><p class="deep-meta">개인 프로젝트, 2026.07 ~ 진행 중 (5개월, 2026.11 기준)</p><p class="deep-context">v1~v8로 접속 처리부터 IOCP 채팅, 20Hz 게임 루프와 격자 AOI까지 단계별로 구현하고 검증하는 프로젝트</p>
         <p class="deep-team"><b>AOI란?</b>AOI(Area of Interest)는 내 캐릭터에게 필요한 주변 정보의 범위입니다. 4,000명이 접속해 있어도 주변 30명만 보인다면 그 사람들의 정보만 받도록 하는 방식입니다. v8에서는 내 칸과 주변 8칸(3×3)을 기준으로, 들어온 플레이어는 나타나고 나간 플레이어는 사라지게 동기화합니다. 화면이나 벽이 아니라 격자 칸으로 정한 범위라, 한곳에 사람이 몰리면 보내야 할 정보도 다시 많아집니다.</p>
         <div class="tags"><span>C++20</span><span>CMake</span><span>Linux</span><span>Windows</span><span>epoll</span><span>IOCP</span><span>20Hz</span><span>AOI</span><span>Qt</span></div>
@@ -735,9 +545,56 @@
 <section class="deep-block"><h4>고민과 후속 개선</h4><ul class="duty"><li>동일 PC의 짧은 loopback 실험이므로 실서비스 동접 한계나 인터넷 환경의 지연으로 확대 해석하지 않습니다. 혼잡 스폰과 1분 실행은 추가로 확인했고, 수십 분 이상 실행·별도 부하 머신·실제 망 지연과 손실은 후속 검증 대상입니다.</li><li>v8 서버는 Windows IOCP 전용이고, Unity 클라이언트 연결을 준비하고 있습니다. 서버는 입력 순번까지 응답하며, 클라이언트 예측·보정과 로그인·영속 저장은 이후 단계입니다.</li></ul></section>
       </div></div>
     </article>
+    <div class="deep-more-label">그 밖의 프로젝트</div>
+    <article class="deep collapsed" id="deep-myhome-data">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
+        <span class="deep-num">04</span>
+        <div>
+          <h3 class="deep-title">마이홈 기획 데이터 편집·빌드 도구 <span class="deep-toggle-label">자세히 보기</span></h3>
+          <p class="deep-meta">놀러와, 마이홈 · 개발 환경 도구 · 2026.12.01~12.02 (1개월 미만) · 퇴사 후 별도로 맡은 업무</p>
+          <p class="deep-context">엑셀 62개 파일·203개 시트의 편집, 변경 비교, 빌드·배포, SVN 커밋을 웹으로 연결</p>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
+        </div>
+        <span class="deep-chevron chev" aria-hidden="true"></span>
+      </header>
+      <div class="deep-kpis">
+        <div class="stat-pair"><span class="stat-name">빌드 호환성</span><span class="stat-value"><strong>145개 테이블 산출물 일치</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">대형 표 전송량</span><span class="stat-value"><strong>18MB → 약 2MB</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">실사용 확인</span><span class="stat-value"><strong>첫 웹 커밋 2건</strong></span></div>
+      </div>
+      <div class="deep-grid no-side">
+        <div class="deep-main">
+          <section class="deep-block">
+            <h4>상황과 담당 범위</h4>
+            <ul class="duty-detail">
+              <li><b>값 하나를 수정하는 데도 오래 걸리는 작업 흐름</b><span class="detail-sub">기획 데이터가 늘면서 엑셀 파일을 여는 데 시간이 오래 걸렸고, 데스크톱 빌드 도구로 산출물을 만드는 데도 시간이 많이 들었습니다. 값 하나를 바꾸는 작업도 파일을 열고 수정한 뒤 빌드가 끝날 때까지 기다려야 해 오래 걸렸습니다.</span></li>
+              <li><b>엑셀과 산출물이 어긋나는 문제</b><span class="detail-sub">기획자가 PC에서 엑셀을 수정한 뒤 데스크톱 빌드 도구로 서버 SQL, 클라이언트 SQLite 파일과 코드를 생성하고 SVN에 직접 커밋했습니다. 엑셀만 올라가거나 결과 파일만 별도로 수정되면 저장소의 원본과 결과가 달라졌습니다.</span></li>
+              <li><b>직접 맡은 범위</b><span class="detail-sub">요구사항 정리, 백엔드와 화면 구현, 빌드·SVN 연동, 개발 서버 배포, 검증과 사용자 문서까지 맡았습니다. 기획자 피드백을 받아 표 편집과 커밋 검토 흐름을 개선했습니다.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>설계와 구현</h4>
+            <ul class="duty-detail">
+              <li><b>기존 빌드 결과 유지</b><span class="detail-sub">기존 빌드 툴의 엑셀 읽기·쓰기 로직을 재사용해 숫자 서식, 빈 셀, 줄바꿈의 해석을 맞췄습니다. 원본 엑셀을 직접 읽던 enum·XML 경로에는 웹에서 변경한 값만 전달하고, 빈 행과 편집 대상 외 값은 보존했습니다. 웹 값이 바뀌면 관련 결과를 다시 생성하도록 캐시 키에 데이터 해시를 포함했습니다.</span></li>
+              <li><b>동시 편집과 변경 이력</b><span class="detail-sub">표 편집 시 타입과 복합 키를 검증하고, 셀 단위 낙관적 잠금과 행 추가·삭제 시 테이블 버전 검사로 동시 수정의 덮어쓰기를 막았습니다. 이전 값과 새 값을 저장 단위로 기록하고, 되돌리기도 미리보기 후 동일한 검증을 거치도록 했습니다.</span></li>
+              <li><b>SVN 갱신과 커밋 판단</b><span class="detail-sub">엑셀의 SVN 커밋 시간과 웹에 마지막으로 불러온 시간을 비교해 새 원본을 반영하고 웹에서 수정한 시트에는 충돌을 표시했습니다. 파일별 변경 이유와 셀 단위 비교를 표시하고, 수동으로 수정된 산출물을 덮어쓸 수 있는 파일은 기본 커밋 선택에서 제외했습니다. 빌드·업데이트·커밋은 같은 SVN 작업본에 동시에 접근하지 않도록 제어했습니다.</span></li>
+              <li><b>대형 표와 SQL 비교</b><span class="detail-sub">약 1만 7천 행·130열 표는 변경 행만 추적하고 배열 전송과 gzip을 적용해 전송량을 18MB에서 약 2MB로 줄였습니다. 약 65MB의 SQL 비교는 파일을 한꺼번에 메모리에 올리는 방식에서 줄 단위 읽기와 테이블별 해시 비교로 바꿨습니다.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>검증과 결과</h4>
+            <ul class="duty-detail">
+              <li><b>기준 데이터 145개 테이블</b><span class="detail-sub">SVN 기준으로 적재한 테이블 145개를 대상으로 중간 파일 내용, 서버 SQL, 빌드 산출물을 비교해 모두 일치하는 것을 확인했습니다.</span></li>
+              <li><b>enum·XML 경로 회귀 확인</b><span class="detail-sub">웹 수정이 없는 상태에서 203개 시트의 전체 생성 결과를 비교해 파일 차이가 0건임을 확인했습니다. 시험 편집 시에는 영향이 있는 파일 3개만 바뀌었습니다.</span></li>
+              <li><b>개발 환경 실사용</b><span class="detail-sub">기획자가 웹에서 수정하고 빌드한 뒤 Data와 클라이언트 저장소에 올린 첫 커밋 2건을 확인했습니다. 가장 큰 표는 약 3.5초에 열렸고, 테이블별 SQL 비교 결과가 포함된 커밋 화면은 약 0.3초에 열렸습니다.</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </article>
     <article class="deep collapsed" id="deep-dameokja">
       <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
-        <span class="deep-num">06</span>
+        <span class="deep-num">05</span>
         <div>
           <h3 class="deep-title">다먹자 <span class="deep-toggle-label">자세히 보기</span></h3>
           <p class="deep-meta">카카오테크 부트캠프 팀 프로젝트, 2026.08 ~ 진행 중 (4개월, 2026.11 기준)</p>
@@ -828,6 +685,79 @@
         </div>
       </div>
     </article>
+    <article class="deep collapsed" id="deep-chungbuk">
+      <header class="deep-head" tabindex="0" data-toggle aria-expanded="false">
+        <span class="deep-num">06</span>
+        <div>
+          <h3 class="deep-title">충청북도교육청 인사관리 시스템 <span class="deep-toggle-label">자세히 보기</span></h3>
+          <p class="deep-meta">UXIS, 2021.12 ~ 2022.07 (8개월)</p>
+          <p class="deep-context">교육공무직원 인사 행정 시스템, 대상 인원 약 6,400~10,000명</p>
+          <div class="tags"><span>Java</span><span>Nexacro</span><span>MySQL</span><span>eGovFramework</span><span>Spring</span></div>
+        </div>
+        <span class="deep-chevron chev" aria-hidden="true"></span>
+      </header>
+      <div class="deep-grid">
+        <div class="deep-main">
+          <section class="deep-block">
+            <h4>상황</h4>
+            <ul class="duty">
+              <li>6,400~10,000명 규모의 교육공무직원 전보(인사이동)를 담당 공무원이 제출 서류를 직접 받아 수기와 엑셀로 점수를 계산해 판별했습니다</li>
+              <li>인사기록은 문서로 보관돼 필요할 때마다 찾아봐야 했습니다</li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>문제를 발견한 과정</h4>
+            <ul class="duty">
+              <li>기존 수기·엑셀 판별 흐름을 항목별로 나누면서 점수 합산만 자동화해서는 동점자와 중복 점수를 정확히 처리할 수 없다는 예외를 확인했습니다</li>
+              <li>인사기록과 통계가 문서마다 흩어져 있어 전보 결과를 다시 확인하거나 부서별 이동 현황을 파악하기 어렵다는 점도 함께 정리했습니다</li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>과제</h4>
+            <ul class="chips"><li>전보 점수제 기반 자동 판별 알고리즘</li><li>인사기록 통합</li><li>근무성적평정, 설문, 통계</li></ul>
+          </section>
+          <section class="deep-block">
+            <h4>해결 과정</h4>
+            <ol class="steps">
+              <li><b>서류 데이터를 점수로 바꾸고 자동 집계</b><p>수기와 엑셀로 취합하던 서류 데이터를 항목별로 점수화해 자동으로 집계하고, top-down 정렬로 우선순위를 판별하는 전보 알고리즘을 설계했습니다.</p></li>
+              <li><b>동점자와 중복 점수를 따로 판별</b><p>엑셀로는 잡아내기 까다로웠던 동점자와 중복 점수 케이스를 프로그램이 자동으로 구분하는 판별 로직을 별도로 구현했습니다.</p></li>
+              <li><b>인사기록 통합과 통계</b><p>문서로 흩어져 있던 인사기록을 하나로 통합해 한 번에 조회할 수 있게 했고, 근무성적평정, 설문조사, 통계 기능을 개발했습니다.</p></li>
+            </ol>
+          </section>
+
+          <figure class="diagram">
+            <figcaption>전보 판별 알고리즘 흐름</figcaption>
+            <ol class="pipe">
+              <li><b>서류 데이터 구조화</b><span>항목별 점수 기준 정리</span></li>
+              <li><b>점수 자동 집계</b><span>항목 점수를 합산</span></li>
+              <li><b>우선순위 판별</b><span>top-down 정렬</span></li>
+              <li><b>예외 판별</b><span>동점자와 중복 점수 분리</span></li>
+            </ol>
+          </figure>
+
+          <section class="deep-block">
+            <h4>결과</h4>
+            <ul class="duty">
+              <li>6,400~10,000명 규모의 인사이동 판별을 수기와 엑셀에서 점수 기반 자동 처리로 전환</li>
+              <li>점수를 매길 때마다 과정을 일일이 확인할 필요가 없어져 인사이동 판단이 빨라짐</li>
+              <li>통계로 이동이 많은 부서와 선호 부서를 파악할 수 있게 됨</li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>고민과 후속 개선</h4>
+            <ul class="duty">
+              <li>인사 판별은 속도만큼 결과의 근거와 예외 처리가 중요해, 일반 점수 순위와 동점·중복 판별을 분리해 담당자가 결과를 다시 확인할 수 있게 구성했습니다</li>
+              <li>판별 결과를 일회성으로 끝내지 않고 근무성적평정·설문·통계와 연결해 이동이 많은 부서와 선호 부서를 이후 인사 판단에 활용할 수 있게 했습니다</li>
+            </ul>
+          </section>
+        </div>
+        <aside class="deep-side"><img src="images/충청북도.png" alt="충청북도교육청 교육공무직원 인사관리시스템" loading="lazy"></aside>
+      </div>
+    </article>
+
+
+
+
   </div>
 </section>
 
@@ -1018,7 +948,7 @@
               <li><b>MySQL 5.7에서 8.0으로 마이그레이션</b><span class="detail-sub">MySQL 5.7의 지원 종료에 맞춰 8.0으로 업그레이드했습니다. 기본 인증 방식(caching_sha2_password), GROUP BY의 암묵적 정렬 제거와 ONLY_FULL_GROUP_BY, rank·groups 같은 새 예약어 충돌을 찾아 소스 코드를 수정했습니다. 일본·글로벌·대만에 먼저 적용하고(2024.07) 한국은 나중에 적용했습니다(2024.11).</span></li>
               <li><b>게임 재화와 로그 대시보드 구축</b><span class="detail-sub">BigQuery와 Looker Studio를 연동해 운영팀이 게임 재화와 로그를 대시보드에서 바로 확인하도록 했습니다.</span></li>
               <li><b>새벽 장애 대응: 일본 서버 디스크 풀 다운</b><span class="detail-sub">새벽에 일본 서버가 다운돼 df 명령으로 확인하니 디스크가 가득 찬 상태였습니다. crontab으로 설정해둔 로그 정리 배치가 오작동해 로그가 과다하게 쌓인 것이 원인이었습니다. 즉시 오래된 로그 파일을 정리해 서버를 복구하고, 배치를 재점검하고 수정해 재발을 방지했습니다.</span></li>
-              <li><a href="#myhome-launch">라이브 런칭·결제 및 보상 정합성 개선</a></li>
+              <li><a href="#myhome-launch">라이브 런칭·결제 및 보상 정합성 개선 (2026.11~12, 퇴사 후 별도 업무)</a></li>
               <li><a href="#deep-myhome-data">기획 데이터 웹 편집·빌드 도구</a></li>
             </ul>
           </div>
@@ -1361,8 +1291,8 @@
         <div class="proj-detail"><div class="proj-detail-inner">
           <div class="proj-detail-text">
             <ul class="duty-detail">
-              <li><b>GPT 아키텍처(~97M params)와 자모 BPE 토크나이저 직접 구현, 다단계 학습</b><span class="detail-sub">한글을 NFD로 분해해 자모 단위 BPE를 적용하는 토크나이저를 직접 구현했습니다. CausalSelfAttention + MLP(GELU) + Pre-norm 구조의 GPT 디코더를 처음부터 설계하고, kowikitext와 AI Hub 데이터로 이어쓰기, QA 파인튜닝, 스팬 추출, DPO 선호 학습 순으로 단계적 학습 파이프라인을 구축했습니다.</span></li>
-              <li><b>BM25+FAISS 하이브리드 RAG와 LangGraph 4그래프, Qwen3-1.7B 로컬 LLM 두 모드 서빙</b><span class="detail-sub">BM25+FAISS 하이브리드 검색기로 라우팅 정확도를 73.3%에서 82.7%로 높였습니다. LangGraph StateGraph로 검색, 평가, 재시도, 생성 흐름을 4가지 그래프(SOP_GPT, Claude, Qwen BF16, Qwen Q4)로 조립했고, Qwen3-1.7B를 Transformers+MPS(BF16)와 llama.cpp(GGUF Q4_K_M) 두 모드로 서빙해 KorQuAD 100문항 기준 Q4_K_M이 3.3배 빠름을 확인했습니다.</span></li>
+              <li><b>GPT 아키텍처(~97M params)와 자모 BPE 토크나이저 직접 구현, 다단계 학습</b><span class="detail-sub">한글을 NFD로 분해해 자모 단위 BPE를 적용하는 토크나이저를 직접 구현했습니다. CausalSelfAttention + MLP(GELU) + Pre-norm 구조의 GPT 디코더를 처음부터 설계하고, kowikitext와 AI Hub 데이터로 이어쓰기, QA 파인튜닝, 스팬 추출, DPO 선호 학습 순으로 단계적 학습 파이프라인을 구축했고, bf16 혼합 정밀도와 cosine 학습률 감쇠를 적용했습니다.</span></li>
+              <li><b>BM25+FAISS 하이브리드 RAG와 LangGraph 4그래프, Qwen3-1.7B 로컬 LLM 두 모드 서빙</b><span class="detail-sub">TF-IDF에서 BM25+FAISS 하이브리드 검색기로 바꿔 라우팅 정확도를 73.3%에서 82.7%로 높였습니다. LangGraph StateGraph로 검색, 평가, 재시도, 생성 흐름을 4가지 그래프(SOP_GPT, Claude, Qwen BF16, Qwen Q4)로 조립했고, Qwen3-1.7B를 Transformers+MPS(BF16)와 llama.cpp(GGUF Q4_K_M) 두 모드로 서빙해 KorQuAD 100문항 기준 Q4_K_M이 3.3배 빠름을 확인했습니다.</span></li>
               <li><b>Claude Haiku 자동 분류 라우팅과 4분할 비교 UI, FastAPI SSE 스트리밍</b><span class="detail-sub">Claude Haiku가 질문을 잡담, 사실형, 일반으로 자동 분류해 적합한 체인으로 라우팅합니다. 4분할 화면(SOP_GPT, Claude, Qwen BF16, Qwen Q4)에서 동일 질문에 대한 4개 모델 응답을 SSE 스트리밍으로 동시 비교하며, PBKDF2-HMAC-SHA256 로그인과 MemorySaver, JSON 이중 메모리로 세션 간 대화 맥락을 유지합니다.</span></li>
             </ul>
           </div>
@@ -1402,112 +1332,12 @@
     <div class="section-head">
       <div>
         <div class="section-label">AI 활용</div>
-        <h2 class="section-title">AI가 빠르게 실행하고, 기준과 승인 절차로 제어합니다</h2>
+        <h2 class="section-title">AI의 결과는 직접 검증한 뒤에만 씁니다</h2>
       </div>
-      <p class="section-desc">설계, 구현, 디버깅, 테스트를 AI에 적극적으로 맡기되 결과가 바로 반영되게 두지는 않습니다. 작업 범위와 권한, 수용 기준을 먼저 정하고 문서·코드 차이 분석, 자동 테스트, 성능 지표를 통과한 결과만 승인합니다. 다먹자, Giftie, C++ 서버에서 이 제어 방식을 기술 관리, 의도 관리, 인지 관리로 나눠 적용했습니다.</p>
+      <p class="section-desc">작업 범위와 수용 기준은 직접 정하고, AI가 낸 결과는 실제 출력과 측정값에 대조한 뒤에만 반영합니다. 조건이 다른 숫자와 실제와 다른 설명을 잡아낸 두 사례입니다.</p>
     </div>
 
-    <ol class="ai-flow">
-      <li><b>규칙과 권한</b><span>범위, 금지 작업, 수정 가능한 파일을 제한</span></li>
-      <li><b>수용 기준</b><span>결과 형식, 테스트, 성능 목표를 먼저 정의</span></li>
-      <li><b>작게 실행</b><span>독립된 작업으로 나눠 병렬로 위임</span></li>
-      <li><b>차이 분석</b><span>설계 문서, 코드, 실제 출력과 근거를 대조</span></li>
-      <li><b>자동 검증</b><span>정적 검사, 회귀 테스트, 골든셋, 홀드아웃</span></li>
-      <li><b>승인과 기록</b><span>타당한 변경만 반영하고 선택 이유를 남김</span></li>
-    </ol>
-
-    <div class="ai-axis">
-      <div class="ai-axis-head"><span class="ai-axis-num">1</span><div><h3>기술 관리</h3><p>AI가 작성한 코드는 실행 여부뿐 아니라, 기존 기능을 깨뜨리지 않는지, 유지보수 가능한 구조인지, 민감정보와 비밀키가 노출되지 않는지 확인한 뒤 반영합니다.</p></div></div>
-      <div class="ai-cards">
-        <article class="ai-card">
-          <h4>유지보수와 요구사항</h4>
-          <ul class="duty">
-            <li>배포 대상별로 폴더를 나눠(API 서버, GPU 추론 서버) 한쪽을 고쳐도 다른 쪽이 흔들리지 않게 했습니다.</li>
-            <li>AI가 만든 코드도 기존 스타일을 따르고, 정적 검사(ruff)를 통과해야 반영합니다.</li>
-            <li>다먹자 AI는 구현 전에 8단계 설계 문서를 쓰고 모두 승인받은 뒤 그 범위 안에서만 만들었습니다.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>기능이 정확한지 확인하기</h4>
-          <ul class="duty">
-            <li>사진 분류, OCR, 상품명 매칭, 오류 처리 등 주요 기능마다 자동 테스트를 만들었습니다. API·전처리 서버 110개와 모델 실행 서버 34개, 총 144개를 코드 변경 때마다 실행해 기존 기능이 깨지지 않았는지 확인합니다.</li>
-            <li>직접 정답을 적은 골든셋과, 개선할 때 보지 않은 홀드아웃을 나눠 평가합니다.</li>
-            <li>엔진 설정을 바꾸면 36장의 읽은 글자가 이전과 같은지, 규칙을 바꾸면 다른 영수증 결과가 그대로인지 다시 돌립니다.</li>
-            <li>Giftie의 외부 API는 이미지 입력과 직접 입력 두 개만 공개하도록 설계했습니다. 자동 테스트에서 공개된 엔드포인트 목록을 확인해, 내부용 추천 API가 실수로 다시 노출되는 것을 방지합니다.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>운영 환경의 실패에 대비하기</h4>
-          <ul class="duty">
-            <li>모델 응답이 항상 올바른 형식으로 온다고 가정하지 않습니다. 쉼표가 빠진 JSON 때문에 분석 전체가 중단된 사례를 바탕으로, 응답 복구 처리와 같은 오류가 다시 발생하는지 확인하는 회귀 테스트를 추가했습니다.</li>
-            <li>GPU 서버가 일시적으로 응답하지 않으면 제한된 횟수만 재시도하고, 계속 실패할 때는 사용자가 직접 입력할 수 있도록 전환합니다.</li>
-            <li>AI가 작성한 배포 문서는 실제 실행 절차와 대조합니다. API 서버만 실행하고 모델 서버(Ollama)를 빠뜨린 내용을 발견해, 실행 순서와 단계별 확인 방법을 문서에 추가했습니다.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>보안</h4>
-          <ul class="duty">
-            <li>영수증의 카드 번호와 전화번호는 저장하거나 기록에 남기기 전에 지웁니다.</li>
-            <li>상태 확인용 주소 하나를 빼고 모든 AI 서버 요청은 내부 API 키로 인증하고, 사진은 저장소의 임시 주소로만 주고받습니다.</li>
-            <li>비밀키는 코드에 쓰지 않고, git push처럼 되돌리기 어려운 작업은 AI가 하지 못하게 규칙으로 막아 직접 합니다.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-
-    <div class="ai-axis">
-      <div class="ai-axis-head"><span class="ai-axis-num">2</span><div><h3>의도 관리</h3><p>하나의 프롬프트에 모든 맥락을 넣지 않습니다. 공통 규칙, 역할별 계약, 작업 체크리스트, 검증 명령을 연결한 하네스로 AI가 필요한 지침만 읽고 일하게 합니다.</p></div></div>
-      <div class="ai-cards">
-        <article class="ai-card">
-          <h4>역할별 문서로 구성한 AI 하네스</h4>
-          <ul class="duty">
-            <li><b>진입점:</b> <code>Agents.md</code>에는 프로젝트 구조, 공통 코딩 규칙, 금지 사항과 어떤 세부 문서를 읽어야 하는지 적어 하네스의 라우터로 사용합니다.</li>
-            <li><b>역할별 계약:</b> 제품 요구사항, 아키텍처, API·데이터 계약, 도메인 규칙, UI/UX, 보안, 운영과 테스트 기준을 별도 문서로 나눕니다. 백엔드 작업자는 데이터 정합성과 동시성 규칙을, AI 작업자는 입력·출력과 평가 기준을, UI 작업자는 화면 명세를 우선 읽습니다.</li>
-            <li><b>작업별 컨텍스트:</b> AI에 전체 문서를 매번 주지 않고 현재 변경과 연결된 문서와 코드만 읽게 합니다. 경계를 건드리면 연관 문서를 추가로 불러와 서로 다른 역할의 전제까지 확인합니다.</li>
-            <li><b>상태와 검증:</b> 작업 체크리스트에 미착수·진행·완료 상태와 근거를 남기고, 백엔드·프론트엔드·데이터·통합 테스트를 변경 유형에 맞는 승인 게이트로 연결합니다.</li>
-            <li><b>권한 제어:</b> 탐색은 읽기 전용, 구현은 지정 파일만 수정하게 하며 비밀키 접근·외부 전송·배포처럼 영향이 큰 작업은 차단하거나 직접 승인합니다.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>프로젝트마다 다른 작업 방식</h4>
-          <ul class="duty">
-            <li>C++ 서버는 실력을 쌓는 것이 목적이라, AI는 코드를 대신 쓰지 않고 힌트와 리뷰만 하도록 규칙을 정했습니다. 코드는 직접 짜고, AI는 버그와 설계 문제를 짚습니다.</li>
-            <li>다먹자와 Giftie는 구현까지 적극적으로 맡기되, 요구사항을 수용 기준이 분명한 작은 작업으로 나누고 한 번에 한 기능이나 한 문제만 맡깁니다.</li>
-            <li>계획·탐색·구현·검증 에이전트에 역할과 소유 파일을 분명히 나누고, 백엔드·AI·UI처럼 서로 독립적인 작업은 병렬로 실행합니다. 각 에이전트는 자기 역할의 세부 문서를 따르고, 공유 타입이나 API 경계 변경은 통합 단계에서 다시 대조합니다.</li>
-            <li>AI가 만든 변경은 diff로 읽으며 비즈니스 규칙, 동시성, 데이터 정합성, 보안 경계가 유지되는지 코드 리뷰합니다.</li>
-            <li>완료 기준은 코드 생성이 아니라 단위·통합·회귀 테스트와 성능 지표 통과이며, 실패하면 원인을 좁혀 다시 작업시킵니다.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>문서가 다음 작업의 실행 상태가 되게</h4>
-          <ul class="duty">
-            <li>C++ 서버는 버전마다 피드백을 문서로 남기고 "미적용, 완료, 의도적 유지"로 상태를 관리합니다. 원래 지적은 지우지 않고 아래에 "보완 내용"을 쌓도록 규칙 자체를 고쳐 나갔습니다.</li>
-            <li>다먹자는 설계 문서와 실험 기록을 다음 작업의 출발점으로 삼아, 새 세션에서도 같은 기준으로 이어서 작업합니다.</li>
-            <li>구현이 바뀌면 관련 요구사항·아키텍처·API 문서와 작업 체크리스트를 함께 갱신합니다. 다음 AI는 대화 기록이 없어도 문서의 현재 상태와 남은 검증 항목에서 바로 이어서 작업합니다.</li>
-          </ul>
-        </article>
-        <article class="ai-card">
-          <h4>범위를 좁혀 나눠 맡기기</h4>
-          <ul class="duty">
-            <li>Giftie에서 AI가 만든 API가 세 개였는데, 개발용 추천 API가 공개된 채 남아 있던 것이었습니다. 이미지 입력과 직접 입력 두 개로 정리하고 추천은 내부 기능으로 돌렸습니다.</li>
-            <li>직접 입력과 사진 입력을 같은 형식으로 바꾸는 기준을 먼저 정해, 기록, 일정, 알림, 추천을 팀원과 나눠 만들 수 있게 했습니다.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-
-    <div class="ai-axis">
-      <div class="ai-axis-head"><span class="ai-axis-num">3</span><div><h3>인지 관리</h3><p>AI가 만든 결과가 왜 그 구조인지, 어떻게 동작하는지, 어디서 깨지는지 직접 설명할 수 있어야 받아들입니다. 아래는 AI의 결과를 그대로 믿지 않고 바로잡은 실제 사례입니다.</p></div></div>
-      <div class="ai-cases">
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">C++ 서버</span><span class="incident-when">동작 이해</span></div>
-          <h3>v1이 두 명을 동시에 처리하는 것처럼 보였을 때</h3>
-          <dl>
-            <div><dt>AI가 한 것</dt><dd>서버 구조 비교 화면을 만들면서, 메시지를 보내는 순간 공통 채팅에 표시했습니다.</dd></div>
-            <div><dt>잡아낸 점</dt><dd>v1은 한 번에 한 명만 처리하므로, 첫 번째 사용자가 연결된 동안 두 번째 사용자의 메시지는 처리되면 안 됩니다. 화면은 서버가 실제로 처리한 것이 아니라 운영체제 버퍼에 들어간 것까지 보여 주고 있었습니다.</dd></div>
-            <div><dt>결과</dt><dd>표시 시점을 "서버가 돌려준 응답을 받았을 때"로 바꿔 v1의 대기 현상이 그대로 보이게 했습니다. 개별 화면의 [CHAT] 표시도 브로드캐스트처럼 오해를 줘서 지우고, 설명을 "응답을 모아 보여 줄 뿐"으로 고쳤습니다.</dd></div>
-          </dl>
-        </article>
+    <div class="ai-cases is-pair">
         <article class="incident">
           <div class="incident-top"><span class="incident-game">C++ 서버</span><span class="incident-when">비교의 공정성</span></div>
           <h3>Windows는 200명, Linux는 2,000명으로 비교하던 테스트</h3>
@@ -1515,15 +1345,6 @@
             <div><dt>AI가 한 것</dt><dd>Linux epoll 서버는 2,000명, Windows IOCP 서버는 200명으로 시험한 결과를 나란히 두었습니다.</dd></div>
             <div><dt>잡아낸 점</dt><dd>조건이 다르면 "epoll이 10배 더 버틴다"로 잘못 읽힙니다. 확인해 보니 한쪽은 부하 실험, 한쪽은 기능 확인용이었습니다.</dd></div>
             <div><dt>결과</dt><dd>두 숫자를 성능 비교로 쓰지 않았고, Windows도 순간 접속 500명부터 단계적으로 늘려 다시 측정했습니다. 숫자를 실을 때는 측정 환경과 한계(임시 포트 범위 등)를 함께 적습니다.</dd></div>
-          </dl>
-        </article>
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">다먹자</span><span class="incident-when">리스크 예측</span></div>
-          <h3>"짧은 이름을 빼면 수박도 안 되는 거 아냐?"</h3>
-          <dl>
-            <div><dt>AI가 한 것</dt><dd>짧은 이름이 우연히 비슷하게 걸리는 오탐("키스-제크"가 과자 "제크"로)을 막으려고, 짧은 이름을 비슷한 이름 검색에서 뺐습니다.</dd></div>
-            <div><dt>잡아낸 점</dt><dd>그러면 "수박"처럼 진짜로 짧은 식재료도 함께 못 찾게 된다는 부작용을 미리 짚었고, 실제로 수박이 결과에서 사라졌습니다.</dd></div>
-            <div><dt>결과</dt><dd>과일 30개, 채소 14개, 쌀과 콩을 직접 등록해 오탐은 막고 흔한 식재료는 다시 찾게 했습니다.</dd></div>
           </dl>
         </article>
         <article class="incident">
@@ -1535,26 +1356,6 @@
             <div><dt>결과</dt><dd>상품 누락을 따로 떼어, 글자 읽기에서 못 읽은 것인지 AI 모델이 고르지 않은 것인지 단계별 기록으로 나눠 추적했습니다.</dd></div>
           </dl>
         </article>
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">다먹자</span><span class="incident-when">구조 이해</span></div>
-          <h3>"누적 처리 때문"에서 멈추지 않고 메모리 구조까지</h3>
-          <dl>
-            <div><dt>AI가 한 것</dt><dd>서버가 꺼지는 이유를 "처리한 건수가 쌓여서"라고 설명했습니다.</dd></div>
-            <div><dt>잡아낸 점</dt><dd>쌓인다는 것만으로는 왜 그렇게 커지는지 설명되지 않아 계속 물었고, 글자 읽기 엔진이 사진 크기마다 새 메모리를 잡고 돌려주지 않는 구조라는 것까지 확인했습니다.</dd></div>
-            <div><dt>결과</dt><dd>원인 기능만 꺼서 36장을 모두 통과시켰고(평소 1.5GB, 최대 3.2GB), 엔진을 다시 만드는 방법은 안전장치로만 남겼습니다.</dd></div>
-          </dl>
-        </article>
-        <article class="incident">
-          <div class="incident-top"><span class="incident-game">다먹자</span><span class="incident-when">문서와 코드</span></div>
-          <h3>문서와 코드가 다를 때, 이유까지 검증하는 자동화</h3>
-          <dl>
-            <div><dt>AI가 한 것</dt><dd>구조 문서에 "작업자 하나가 모든 일을 담당한다"고 적었습니다.</dd></div>
-            <div><dt>자동 검증</dt><dd>문서와 구현의 차이를 찾으면 AI가 변경 지점, 문서와 다르게 구현한 이유, 요구사항·테스트·측정 결과에 미치는 영향을 근거와 함께 정리하도록 만들었습니다.</dd></div>
-            <div><dt>승인 기준</dt><dd>이유가 타당하고 요구사항과 테스트를 만족하면 구현을 유지한 채 문서를 갱신합니다. 근거가 부족하거나 의도와 어긋나면 코드 또는 문서를 수정하고 검증을 다시 실행합니다.</dd></div>
-            <div><dt>결과</dt><dd>이 사례에서는 프로세스 하나 안에서 작업자 두 개가 나눠 처리하는 구현이 의도와 성능 기준에 맞아 그대로 적용하고, 구조 문서를 실제 코드에 맞게 자동 갱신했습니다.</dd></div>
-          </dl>
-        </article>
-      </div>
     </div>
   </div>
 </section>

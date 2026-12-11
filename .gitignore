@@ -17,3 +17,6 @@ tmp/
 /*.pptx
 *.bak
 /presentation/
+
+# Claude Code local preview settings
+/.claude/launch.json
