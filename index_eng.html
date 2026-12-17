@@ -6,7 +6,7 @@
 <title>Steve Park | Game Server / Backend Developer Portfolio</title>
 <meta name="description" content="Portfolio of Steve Park (Park Sang Ouk), a game server and backend developer who built and ran live servers for five mobile games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <script>
   (() => {
     const storageKey = 'portfolio_analytics_opt_out';
@@ -479,11 +479,12 @@
           <section class="deep-block" id="myhome-launch">
             <h4>Live launch and operations · Nov–Dec 2026 <span class="after-note">Separate engagement after leaving</span></h4>
             <ul class="duty-detail">
-              <li><b>Launch traffic and recovery</b><span class="detail-sub">Concurrent users rose from about 100 to over 1,000 at launch, and game server CPU reached 99%. I added two game servers and verified that the load balancer and session service recognized them. I raised the session service heap from 256 MB to 2 GB to relieve GC pressure and restored login by restarting the social service during an approximately three-minute outage around an Aurora failover.</span></li>
-              <li><b>Operational automation and log retention</b><span class="detail-sub">I set up CPU, GC, database, and HTTP 5xx monitoring and routed 26 AWS alarms and events from RDS, disk monitoring, and other services to Google Chat. I standardized log backups across five servers and automated service stops, restarts, deployment checks, and weekday morning health reports.</span></li>
-              <li><b>Daily reset failure</b><span class="detail-sub">I traced the 5 a.m. daily reset failure to a database connection pool deadlock. The fix handled all 600 requests across three development runs with 200 simultaneous resets each. Production deployment was pending at the time of the report.</span></li>
-              <li><b>iOS payment retries and refund reconciliation</b><span class="detail-sub">I analyzed timing across the purchase flow and deployed a fix for an iOS purchase flow that could stall indefinitely. When a previously fulfilled store transaction was retried, the server returned success without granting items again. I also added locking to confirmation and retry requests. In a separate refund operation, I sent 18,210 in-game mail messages and reconciled the batch against the database with zero missing or duplicate deliveries.</span></li>
-              <li><b>Operations tools and cloud costs</b><span class="detail-sub">I added item search and quantity checks to mail delivery and deployed CSV export and bulk grants with previews and capacity warnings to the development environment. I reviewed billing and unused resources across seven AWS accounts and reported estimated savings of about $1,690 per month (21%).</span></li>
+              <li><b>Pre-launch load test</b><span class="detail-sub">Two weeks before launch (Nov 12–13, 2026), I tested the production environment with headless bots I built. 3,000 existing players playing at once (318 requests per second, p95 36 ms) produced no failures, but 5,000 simultaneous new sign-ups failed 45% of the time, and still 41% after raising the shared database connection limit. The bottleneck was CPU and GC on the 2-vCPU game servers, the same pattern as the 99% CPU on launch day.</span></li>
+              <li><b>Launch traffic and recovery</b><span class="detail-sub">Concurrent users rose from 91 to 1,012 within a minute of launch and to 3,500 within an hour, and game server CPU reached 99%. I added two game servers, bringing CPU down to 28%, and later attached the auto scaling group to the load balancer. I raised the session server heap from 256 MB to 2 GB, cutting GC from 1,071 to 14 runs per minute. After an automatic database scale-up triggered an Aurora failover, the social service kept using broken database connections and logins failed for about three minutes; restarting the social service restored them.</span></li>
+              <li><b>Operational automation and log retention</b><span class="detail-sub">I set up CPU, GC, database, and HTTP 5xx monitoring and routed 26 AWS alarms and events from RDS, disk monitoring, and other services to Google Chat. I standardized log backups across five servers and automated service stops, restarts, deployment checks, and weekday morning health reports. I moved services from root to a regular account, and expanded the log server disk, added daily indexes with 30-day retention, and switched Aurora to I/O-Optimized without downtime.</span></li>
+              <li><b>Daily reset failure</b><span class="detail-sub">I traced the 5 a.m. daily reset failure to a deadlock caused by an exhausted database connection pool on the game server. The fix handled all 600 requests across three development runs with 200 simultaneous resets each, and I deployed it to production in the next day's maintenance (Dec 1, 2026).</span></li>
+              <li><b>iOS payment retries and reward reconciliation</b><span class="detail-sub">I analyzed timing across the purchase flow and deployed a fix for an iOS purchase flow that could stall indefinitely. When a previously fulfilled store transaction was retried, the server returned success without granting items again, and I added locking to confirmation and retry requests. I reconciled every reward mail batch against the database, with zero missing or duplicate deliveries across 18,210 expansion-cost refunds, a free gem grant to 12,584 players, and lucky machine rewards for 7,885 players.</span></li>
+              <li><b>Operations tools and cloud costs</b><span class="detail-sub">I added push delivery, bulk mail, inventory and wardrobe CSV export, and bulk grants with previews to the ops tool (<a href="#project-ops-tools">see Ops Tools</a>). I reviewed billing and unused resources across seven AWS accounts and reported estimated savings of about $1,690 per month (21%).</span></li>
             </ul>
           </section>
         </div>
@@ -551,42 +552,54 @@
         <span class="deep-num">04</span>
         <div>
           <h3 class="deep-title">My Home game data editor and build tool <span class="deep-toggle-label">View details</span></h3>
-          <p class="deep-meta">Welcome to My Home · Development environment · Dec 1–2, 2026 (less than 1 month) · Separate engagement after leaving</p>
-          <p class="deep-context">A web workflow that connects editing, change review, building, deployment, and SVN commits for 203 sheets across 62 Excel files</p>
-          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
+          <p class="deep-meta">Welcome to My Home · Development environment · Nov 26 – Dec 16, 2026 (less than 1 month) · Separate engagement after leaving</p>
+          <p class="deep-context">Made builds of 203 sheets across 62 Excel files fast, then connected editing, change review, building, and SVN commits on the web</p>
+          <div class="tags"><span>Python</span><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Tabulator</span><span>SVN</span></div>
         </div>
         <span class="deep-chevron chev" aria-hidden="true"></span>
       </header>
       <div class="deep-kpis">
-        <div class="stat-pair"><span class="stat-name">Build compatibility</span><span class="stat-value"><strong>Matching outputs for 145 tables</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">Full build time</span><span class="stat-value"><s>about 45 min</s><strong>2–3 min</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">Output compatibility</span><span class="stat-value"><strong>145 tables match</strong></span></div>
         <div class="stat-pair"><span class="stat-name">Large table transfer</span><span class="stat-value"><strong>18 MB → about 2 MB</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">First use</span><span class="stat-value"><strong>2 verified web commits</strong></span></div>
       </div>
       <div class="deep-grid no-side">
         <div class="deep-main">
           <section class="deep-block">
             <h4>Context and ownership</h4>
             <ul class="duty-detail">
-              <li><b>Even a single value change took too long</b><span class="detail-sub">As the game data grew, Excel files took longer to open, and the desktop build tool took a long time to regenerate outputs. Even changing one value meant waiting for the file to open, making the edit, and waiting for the build to finish.</span></li>
-              <li><b>Source spreadsheets and generated files drifted apart</b><span class="detail-sub">Planners edited Excel files locally, ran a desktop build tool to generate server SQL, client SQLite files, and code, then selected files to commit to SVN. Omitting generated files or editing them separately left the repository with inconsistent source data and outputs.</span></li>
-              <li><b>My role</b><span class="detail-sub">I owned requirements, backend and UI implementation, build and SVN integration, deployment to the development environment, verification, and user documentation. I used feedback from planners to refine editing and commit review.</span></li>
+              <li><b>45 minutes to build, even for one value</b><span class="detail-sub">The 62 planning spreadsheets took 143 MB compressed; the largest file was 1.17 GB unpacked, with 4.74 million cells in the item sheet alone, half of them formulas. The desktop build tool opened all 62 files in Excel and regenerated server SQL, client SQLite files, C# and Java code, and XML even when only one sheet changed. One build took about 45 minutes and up to about 10 GB of memory.</span></li>
+              <li><b>Source spreadsheets and generated files drifted apart</b><span class="detail-sub">Planners edited Excel files locally, generated outputs with the build tool, and committed to SVN themselves. Committing only the spreadsheet or editing generated files separately left the repository inconsistent, and some tables already had committed spreadsheet values that differed from the committed SQL.</span></li>
+              <li><b>My role</b><span class="detail-sub">I owned bottleneck measurement and option review, backend and UI implementation of the build tool and web editor, build and SVN integration, deployment to the development server, comparison against the old tool, and a user guide for planners. I kept refining table editing and the commit screen based on planner feedback.</span></li>
             </ul>
           </section>
           <section class="deep-block">
-            <h4>Design and implementation</h4>
+            <h4>Stage 1: Rebuilding the build tool (Nov 26 – Dec 1, 2026)</h4>
             <ul class="duty-detail">
-              <li><b>Preserving build outputs</b><span class="detail-sub">I reused the existing build tool's Excel reader and writer to preserve number formats, empty cells, and line breaks. For enum and XML generators that read Excel directly, I supplied edited values while preserving blank rows and values outside the editor. I included a hash of the web data in the cache key so edited outputs were regenerated.</span></li>
+              <li><b>Measuring the bottleneck</b><span class="detail-sub">The bottlenecks were opening files in Excel and regenerating everything on every run. An attempt to time Excel opening the files used more than 37 minutes of CPU without finishing, while streaming the XML inside the xlsx and reading only stored values read even the largest sheet in 8.5 seconds.</span></li>
+              <li><b>Rebuilding only changed tables</b><span class="detail-sub">The tool reads xlsx files directly without Excel and uses per-table hashes to regenerate server SQL, client SQLite, code, and XML only for changed tables. It also produces an SQL file with just the changed tables, and stages outputs in a temporary folder before swapping them in at once. I shipped it as a GUI for planners and a command-line executable for automation.</span></li>
+              <li><b>Cell-level errors</b><span class="detail-sub">Duplicate keys, #N/A values, and columns missing from the config are shown per sheet and per cell, and double-clicking jumps to that cell in Excel. This check immediately exposed mistyped IDs in the quest tables (300000-range IDs entered as 30000-range).</span></li>
+              <li><b>Result</b><span class="detail-sub">A build that took about 45 minutes with the old tool now takes 0.2 seconds with no changes, 3–5 seconds for one or two changed tables, and 2–3 minutes for a full rebuild.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>Stage 2: Web editor (from Dec 1, 2026)</h4>
+            <ul class="duty-detail">
+              <li><b>Preserving build outputs</b><span class="detail-sub">I reused the new build tool's Excel reader and writer to preserve number formats, empty cells, and line breaks. For enum and XML generators that read the source spreadsheet directly, I kept the spreadsheet's row layout and replaced only the values with web data.</span></li>
               <li><b>Concurrent editing and change history</b><span class="detail-sub">The editor validates types and composite keys. Cell-level optimistic locking and table version checks for row inserts and deletes prevent one save from overwriting another user's changes. Each save records previous and new values, and reverts use the same validation flow after a preview.</span></li>
-              <li><b>SVN updates and commit review</b><span class="detail-sub">I compared the SVN commit timestamp of the spreadsheet with the last import timestamp to detect changes and flag conflicts on web-edited sheets. The commit screen explains why files changed, shows cell-level diffs, and leaves files that could overwrite manual changes unchecked by default. Builds, updates, and commits share one lock for the SVN working copy.</span></li>
-              <li><b>Large tables and SQL diffs</b><span class="detail-sub">For a table with roughly 17,000 rows and 130 columns, I tracked only edited rows and switched to array payloads with gzip, reducing transfer size from 18 MB to about 2 MB. I replaced comparison of entire 65 MB SQL files in memory with line-by-line reading and per-table hashes.</span></li>
+              <li><b>SVN updates and commit review</b><span class="detail-sub">On SVN update, sheets whose spreadsheets changed in the meantime are reimported, while web-edited sheets are not overwritten and are flagged as conflicts for the user to resolve. The commit screen compares which of the source spreadsheet and the generated file was committed later, and leaves generated files that look hand-edited unchecked by default. It groups changed files by type, shows per-file diffs, and drafts the commit message. Builds, updates, and commits never touch the SVN working copy at the same time.</span></li>
+              <li><b>Large tables and SQL diffs</b><span class="detail-sub">For a table with roughly 17,000 rows and 130 columns, I tracked only edited rows and switched to array payloads with gzip, reducing transfer size from 18 MB to about 2 MB. When comparing about 65 MB of SQL ran out of memory on the commit screen, I replaced loading whole files with line-by-line reading and per-table hashes.</span></li>
+              <li><b>Formula evaluation on the web</b><span class="detail-sub">114 of the 145 sheets contain formulas, so editing a value on the web left dependent formula results stale. I added a Python formula evaluator that recalculates formulas on the web. Across about 2.56 million exported formula cells, every computable cell but two matched Excel's stored values; about 22,000 cells that reference other workbooks are marked as not computable. Against 206 cells edited in real Excel, 199 matched, 7 were reported as not computable, and none were wrong.</span></li>
+              <li><b>Missing ID reference check (Dec 10, 2026)</b><span class="detail-sub">After a production incident where a package's item ID was missing from the item data and purchases failed to deliver, I added 67 reference rules using the same criteria as the game server. Missing IDs are highlighted in red, and a confirmation appears before saving or building. The same check found 74 more missing IDs in other tables.</span></li>
             </ul>
           </section>
           <section class="deep-block">
             <h4>Verification and results</h4>
             <ul class="duty-detail">
-              <li><b>145 baseline tables</b><span class="detail-sub">I imported the SVN baseline and checked intermediate data, server SQL, and build outputs for 145 tables. All matched.</span></li>
+              <li><b>145 tables against the old tool</b><span class="detail-sub">I ran the old build tool on the same input and compared results. The 145 server SQL files, C# and Java code, and XML matched byte for byte; client SQLite files matched in content but differed in bytes because of SQLite version differences. Results still matched after loading 175,000 rows from 145 sheets into the web database.</span></li>
               <li><b>Enum and XML regression check</b><span class="detail-sub">With no web edits, I compared full generated outputs across 203 sheets and found zero file differences. A trial edit changed only the three affected files.</span></li>
-              <li><b>Development use</b><span class="detail-sub">I verified the first two commits a planner made to the data and client repositories after editing and building in the web app. The largest table opened in about 3.5 seconds, and the commit window with table-level SQL comparisons opened in about 0.3 seconds.</span></li>
+              <li><b>Development use</b><span class="detail-sub">The first web commit went in on the development server on Dec 2, 2026, and the same day a planner edited quest data on the web, built it, and committed it. The largest table opened in about 3.5 seconds, and the commit window with table-level SQL comparisons opened in about 0.3 seconds.</span></li>
+              <li><b>Remaining work</b><span class="detail-sub">The tool is used for the development database only. Adapting it to the per-language table structure of the global build is still open.</span></li>
             </ul>
           </section>
         </div>
@@ -938,6 +951,7 @@
         <ul class="duty">
           <li>Payment failure rate improvement (4–5 per day to 1 per 1–2 weeks), MySQL 5.7 to 8.0 migration, Looker Studio dashboard build</li>
           <li>KR/JP/TW/EN 4-region server maintenance</li>
+          <li>Separate engagement after leaving (Nov–Dec 2026): live launch stabilization, ops tool and analytics site, game data build tool</li>
         </ul>
         <div class="tags"><span>Java</span><span>MySQL</span><span>BigQuery</span><span>AWS</span><span>Looker Studio</span></div>
         <div class="proj-detail"><div class="proj-detail-inner">
@@ -948,8 +962,8 @@
               <li><b>MySQL version migration with source code fixes for compatibility and stability</b><span class="detail-sub">With MySQL 5.7 reaching end-of-life, an upgrade to 8.0 was required. Fixed the breaking changes (caching_sha2_password authentication, GROUP BY implicit sorting and ONLY_FULL_GROUP_BY, new reserved words such as rank and groups), updated source code, tested, and rolled out to Japan, global, and Taiwan first (July 2024) and Korea later (November 2024).</span></li>
               <li><b>Looker Studio data visualization dashboard to improve operations team efficiency</b><span class="detail-sub">Connected BigQuery with Looker Studio so game currency and log data could be checked at a glance on the dashboard, directly supporting the operations team's decision-making.</span></li>
               <li><b>On-call incident response: Japan server disk-full outage</b><span class="detail-sub">Responded to a late-night outage on the Japan server. Running df confirmed the disk was full due to accumulated log files, because the crontab-based log cleanup batch had been malfunctioning. Cleared old log files to restore the server, then audited and re-automated the batch job to prevent recurrence.</span></li>
-              <li><a href="#myhome-launch">Live launch, payment retries, and refund reconciliation (Nov–Dec 2026, separate engagement after leaving)</a></li>
-              <li><a href="#deep-myhome-data">Web-based game data editor and build tool</a></li>
+              <li><b>Live launch and operations stabilization (Nov–Dec 2026, separate engagement after leaving)</b><span class="detail-sub">Two weeks before launch, I load-tested the production environment with bots I built. Existing players were fine with 3,000 playing at once, but mass sign-ups showed that game server CPU and GC were the bottleneck. On launch day, when concurrent users rose from 91 to 3,500 within an hour, I added game servers, tuned the session server heap, and restored login after a database failover. I then set up CloudWatch alarms with Google Chat alerts, automated morning checks, and automatic blocking of path-scanning IPs, and fixed the 5 a.m. daily reset deadlock and an iOS purchase flow that could load forever. Every reward mail batch was reconciled against the database for missing or duplicate deliveries. <a href="#myhome-launch">View details</a></span></li>
+              <li><b>Game data editor and build tool (Nov–Dec 2026, separate engagement after leaving)</b><span class="detail-sub">The desktop build tool opened all 62 planning spreadsheets in Excel and regenerated everything on every run, taking about 45 minutes per build. I built a new build tool that reads xlsx files directly without Excel and rebuilds only changed tables: 0.2 seconds with no changes and 2–3 minutes for a full rebuild. I then deployed a web editor to the development server where planners edit tables, build, review changes, and commit to SVN, and verified that its outputs match the old tool across 145 tables. <a href="#deep-myhome-data">View details</a></span></li>
             </ul>
           </div>
           <img src="images/놀러와마이홈.png" alt="Welcome to My Home" class="proj-image" loading="lazy">
@@ -957,13 +971,14 @@
       </div>
 
       <div class="proj-item" id="project-ops-tools">
-        <div class="proj-title" role="button" tabindex="0" data-toggle>Ops Tools and Data Dashboards (shared across titles) <span class="pdate">2024.01 – 2026.02</span></div>
+        <div class="proj-title" role="button" tabindex="0" data-toggle>Ops Tools and Data Dashboards (shared across titles) <span class="pdate">2024.01 – 2026.02 (2 years 2 months)</span></div>
         <span class="proj-chevron chev" aria-hidden="true"></span>
         <p class="proj-genre">Titles: Welcome to My Home (4 regions), CocoMine, CocoMine Sanrio, Girl Globe, Yumi's Cells</p>
         <ul class="duty">
           <li>Built Looker Studio KPI dashboards for all 5 games I worked on; developed a coupon server and ops tools</li>
+          <li>Separate engagement after leaving (Nov–Dec 2026): Welcome to My Home ops tool expansion, in-house analytics site, alerting and check automation</li>
         </ul>
-        <div class="tags"><span>BigQuery</span><span>Looker Studio</span><span>ASP.NET Core Blazor</span><span>Java</span></div>
+        <div class="tags"><span>BigQuery</span><span>Looker Studio</span><span>ASP.NET Core Blazor</span><span>Java</span><span>Spring Boot</span><span>Python</span><span>Elasticsearch</span><span>CloudWatch</span></div>
         <div class="proj-detail"><div class="proj-detail-inner">
           <div class="proj-detail-text">
             <ul class="duty-detail">
@@ -971,6 +986,9 @@
               <li><b>Coupon server</b><span class="detail-sub">Built the CocoMine coupon server on ASP.NET Core Blazor.</span></li>
               <li><b>Ops tools</b><span class="detail-sub">The CocoMine ops tool, built on Blazor, covers user info, mail, notices, push, promotions, payment history, statistics, and server management, and can send remote commands to the game server and the Go servers. I also maintained the Java ops tool for Welcome to My Home.</span></li>
               <li><b>Server process monitor</b><span class="detail-sub">A Blazor tool that manages the server process list from a config file and lets operators check status and start processes from the web.</span></li>
+              <li><b>Welcome to My Home ops tool expansion (Nov–Dec 2026, separate engagement after leaving)</b><span class="detail-sub">I added FCM push delivery (scheduling, cancellation, and item mail attachments), bulk mail from CSV files, inventory and wardrobe CSV export, bulk grants with a preview and slot-overflow warnings, and bulk conversion between nicknames and player IDs to the Spring Boot ops tool. The mail screen, which was slow because operators picked from about 16,000 items, now uses autocomplete and direct ID entry, and the player log viewer gained multi-select log types, per-currency totals, and a grouped reason panel. I reorganized the menu into 13 groups and made permission changes apply without a restart. I also built a feature that removes players who connect during maintenance, removes them again when the app reconnects automatically, and drops them from the plaza chat, and confirmed it during a real maintenance window.</span></li>
+              <li><b>In-house analytics site (Dec 2026, separate engagement after leaving)</b><span class="detail-sub">I wrote a Python batch that aggregates game logs from Elasticsearch per day in read-only mode, stores the results in a separate MySQL database, and serves them on a web analytics site, which opened one week after launch. It reads 5,000 records at a time with pauses to avoid loading the log server, rechecks any days not yet aggregated each day, and then takes a backup. It covers currency flow, revenue metrics (ARPDAU, PUR, NPU, ARPPU), D1–D90 retention, purchase conversion by sign-up date, churn and return, and content screens such as the lucky machine, with Excel export per block. It reproduces the revenue and user metric sheets the operations team kept in Google Sheets by day, week, and month, can exclude abusive accounts from statistics, and has master, operator, and viewer roles.</span></li>
+              <li><b>Alerting and check automation (Nov–Dec 2026, separate engagement after leaving)</b><span class="detail-sub">I defined CloudWatch alarms for disk usage, game server health, session server full GCs, database CPU and connections, ALB 5xx errors, and request spikes, split into warning and critical levels and sent to Google Chat. Each alarm description includes the response steps, and incident alerts are logged to a Notion incident record automatically. I also built automatic 24-hour blocking of IPs that scan paths in the ALB access logs, an operations script that stops, restarts, or swaps server jars with one command, and a script that summarizes and reports the weekday morning checks.</span></li>
             </ul>
           </div>
         </div></div>

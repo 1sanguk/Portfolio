@@ -3070,3 +3070,13 @@ body {
 html[lang="en"] .hero h1 {
   font-size: clamp(1.875rem, 2.9vw, 2.625rem);
 }
+
+.duty-detail .detail-sub a {
+  color: var(--accent-strong);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.duty-detail .detail-sub a:hover {
+  text-decoration: underline;
+}

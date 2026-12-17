@@ -6,7 +6,7 @@
 <title>박상욱 | 게임 서버 / 백엔드 개발자 포트폴리오</title>
 <meta name="description" content="게임 서버와 백엔드 개발자 박상욱의 포트폴리오입니다. 라이브 모바일 게임 5종의 서버 개발과 운영, 성능 개선 사례를 정리했습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="style.css?v=20261211b">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <script>
   (() => {
     const storageKey = 'portfolio_analytics_opt_out';
@@ -479,11 +479,12 @@
           <section class="deep-block" id="myhome-launch">
             <h4>라이브 런칭과 운영 안정화 · 2026.11~12 <span class="after-note">퇴사 후 별도로 맡은 업무</span></h4>
             <ul class="duty-detail">
-              <li><b>런칭 부하와 장애 복구</b><span class="detail-sub">런칭 직후 동시 접속이 약 100명에서 1,000명 이상으로 늘면서 게임 서버 CPU가 99%에 도달했습니다. 게임 서버 2대를 추가하고 로드밸런서와 세션 서버에 정상 등록되는 것을 확인했습니다. 세션 서버 힙을 256MB에서 2GB로 올려 당시의 GC 과부하를 완화했고, Aurora 페일오버 중 발생한 약 3분의 로그인 장애는 소셜 서비스 재시작으로 복구했습니다.</span></li>
-              <li><b>운영 자동화와 로그 보존</b><span class="detail-sub">CPU·GC·DB·5xx 모니터링을 구성하고 AWS 알람 26개와 RDS·디스크 등 운영 이벤트를 Google Chat에 연동했습니다. 서버 5대의 로그 백업 절차를 통일하고, 서비스 중지·재시작·배포 검증과 평일 아침 점검 및 결과 보고를 자동화했습니다.</span></li>
-              <li><b>일일 초기화 장애 재현</b><span class="detail-sub">새벽 5시 일일 초기화 장애를 게임 서버 DB 연결 풀 교착으로 좁혔습니다. 개발 환경에서 200명 동시 초기화를 세 차례 실행해 수정본이 600건을 모두 처리하는 것을 확인했습니다. 업무 기록 시점에 라이브 배포는 대기 상태였습니다.</span></li>
-              <li><b>iOS 결제 재시도와 환급 정합성</b><span class="detail-sub">결제 단계별 소요 시간을 분석해 iOS 결제 무한 로딩 수정본을 라이브에 배포했습니다. 이미 지급된 거래번호가 다시 들어오면 추가 지급 없이 성공 응답을 보내고, 결제 확인과 재시도 요청에 잠금을 적용했습니다. 별도 운영 작업에서는 확장 비용 환급 우편 18,210통을 발송한 뒤 DB와 대조해 누락·중복 0건을 확인했습니다.</span></li>
-              <li><b>운영툴과 클라우드 비용</b><span class="detail-sub">우편 발송에 아이템 검색·수량 검증을 추가하고, 인벤토리·드레스룸 CSV 내보내기와 지급 전 미리보기·칸 초과 경고가 있는 일괄 지급을 개발 환경에 배포했습니다. AWS 7개 계정의 청구 및 미사용 자원을 점검하고 정리했으며, 보고서에 월 약 1,690달러(약 21%)의 절감 추정치를 기록했습니다.</span></li>
+              <li><b>오픈 전 부하 시험</b><span class="detail-sub">오픈 2주 전(2026.11.12~13) 직접 만든 헤드리스 봇으로 라이브 환경을 시험했습니다. 기존 유저 3,000명이 동시에 플레이해도(초당 318건, p95 36ms) 실패가 없었지만, 신규 5,000명 동시 가입은 실패율 45%였고 공통 DB 연결 수를 늘린 뒤에도 41%였습니다. 병목은 2 vCPU 게임 서버의 CPU와 GC였고, 런칭 당일 CPU 99% 상황과 같은 양상이었습니다.</span></li>
+              <li><b>런칭 부하와 장애 복구</b><span class="detail-sub">런칭 직후 동시 접속이 91명에서 1분 만에 1,012명, 1시간 안에 3,500명까지 늘면서 게임 서버 CPU가 99%에 도달했습니다. 게임 서버 2대를 추가해 CPU를 28%로 낮췄고, 이후 오토스케일링 그룹을 로드밸런서에 연결했습니다. 세션 서버 힙을 256MB에서 2GB로 올려 분당 1,071회이던 GC를 14회로 줄였습니다. DB 자동 증설로 Aurora 페일오버가 일어난 뒤 소셜 서비스가 끊긴 DB 연결을 계속 써서 약 3분간 로그인이 실패했고, 소셜 서비스를 재시작해 복구했습니다.</span></li>
+              <li><b>운영 자동화와 로그 보존</b><span class="detail-sub">CPU·GC·DB·5xx 모니터링을 구성하고 AWS 알람 26개와 RDS·디스크 등 운영 이벤트를 Google Chat에 연동했습니다. 서버 5대의 로그 백업 절차를 통일하고, 서비스 중지·재시작·배포 검증과 평일 아침 점검 및 결과 보고를 자동화했습니다. 서비스 실행 계정을 root에서 일반 계정으로 통일했고, 로그 서버 디스크 증설과 날짜별 인덱스·30일 보관 정책, Aurora I/O-Optimized 전환은 서비스 중단 없이 진행했습니다.</span></li>
+              <li><b>일일 초기화 장애 재현</b><span class="detail-sub">새벽 5시 일일 초기화 장애를 게임 서버 DB 연결 풀 고갈로 인한 교착으로 좁혔습니다. 개발 환경에서 200명 동시 초기화를 세 차례 실행해 수정본이 600건을 모두 처리하는 것을 확인한 뒤, 다음 날(2026.12.01) 정기 점검에서 라이브에 배포했습니다.</span></li>
+              <li><b>iOS 결제 재시도와 보상 정합성</b><span class="detail-sub">결제 단계별 소요 시간을 분석해 iOS 결제 무한 로딩 수정본을 라이브에 배포했습니다. 이미 지급된 거래번호가 다시 들어오면 추가 지급 없이 성공 응답을 보내고, 결제 확인과 재시도 요청에 잠금을 적용했습니다. 보상 우편은 발송할 때마다 DB와 대조했고, 확장 비용 환급 18,210통, 무료 젬 일괄 지급 12,584명, 깜짝머신 보상 7,885명에서 누락·중복 0건을 확인했습니다.</span></li>
+              <li><b>운영툴과 클라우드 비용</b><span class="detail-sub">운영툴에 푸시 발송, 우편 일괄 발송, 인벤토리·옷장 CSV 내보내기와 미리보기가 있는 일괄 지급을 추가했습니다(<a href="#project-ops-tools">운영 도구 항목</a>). AWS 7개 계정의 청구 및 미사용 자원을 점검하고 정리했으며, 보고서에 월 약 1,690달러(약 21%)의 절감 추정치를 기록했습니다.</span></li>
             </ul>
           </section>
         </div>
@@ -551,42 +552,54 @@
         <span class="deep-num">04</span>
         <div>
           <h3 class="deep-title">마이홈 기획 데이터 편집·빌드 도구 <span class="deep-toggle-label">자세히 보기</span></h3>
-          <p class="deep-meta">놀러와, 마이홈 · 개발 환경 도구 · 2026.12.01~12.02 (1개월 미만) · 퇴사 후 별도로 맡은 업무</p>
-          <p class="deep-context">엑셀 62개 파일·203개 시트의 편집, 변경 비교, 빌드·배포, SVN 커밋을 웹으로 연결</p>
-          <div class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Python</span><span>Tabulator</span><span>SVN</span></div>
+          <p class="deep-meta">놀러와, 마이홈 · 개발 환경 도구 · 2026.11.26~12.16 (1개월 미만) · 퇴사 후 별도로 맡은 업무</p>
+          <p class="deep-context">엑셀 62개 파일·203개 시트의 빌드를 빠르게 바꾸고, 편집·변경 비교·빌드·SVN 커밋을 웹으로 연결</p>
+          <div class="tags"><span>Python</span><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Tabulator</span><span>SVN</span></div>
         </div>
         <span class="deep-chevron chev" aria-hidden="true"></span>
       </header>
       <div class="deep-kpis">
-        <div class="stat-pair"><span class="stat-name">빌드 호환성</span><span class="stat-value"><strong>145개 테이블 산출물 일치</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">전체 빌드 시간</span><span class="stat-value"><s>약 45분</s><strong>2~3분</strong></span></div>
+        <div class="stat-pair"><span class="stat-name">산출물 호환성</span><span class="stat-value"><strong>145개 테이블 일치</strong></span></div>
         <div class="stat-pair"><span class="stat-name">대형 표 전송량</span><span class="stat-value"><strong>18MB → 약 2MB</strong></span></div>
-        <div class="stat-pair"><span class="stat-name">실사용 확인</span><span class="stat-value"><strong>첫 웹 커밋 2건</strong></span></div>
       </div>
       <div class="deep-grid no-side">
         <div class="deep-main">
           <section class="deep-block">
             <h4>상황과 담당 범위</h4>
             <ul class="duty-detail">
-              <li><b>값 하나를 수정하는 데도 오래 걸리는 작업 흐름</b><span class="detail-sub">기획 데이터가 늘면서 엑셀 파일을 여는 데 시간이 오래 걸렸고, 데스크톱 빌드 도구로 산출물을 만드는 데도 시간이 많이 들었습니다. 값 하나를 바꾸는 작업도 파일을 열고 수정한 뒤 빌드가 끝날 때까지 기다려야 해 오래 걸렸습니다.</span></li>
-              <li><b>엑셀과 산출물이 어긋나는 문제</b><span class="detail-sub">기획자가 PC에서 엑셀을 수정한 뒤 데스크톱 빌드 도구로 서버 SQL, 클라이언트 SQLite 파일과 코드를 생성하고 SVN에 직접 커밋했습니다. 엑셀만 올라가거나 결과 파일만 별도로 수정되면 저장소의 원본과 결과가 달라졌습니다.</span></li>
-              <li><b>직접 맡은 범위</b><span class="detail-sub">요구사항 정리, 백엔드와 화면 구현, 빌드·SVN 연동, 개발 서버 배포, 검증과 사용자 문서까지 맡았습니다. 기획자 피드백을 받아 표 편집과 커밋 검토 흐름을 개선했습니다.</span></li>
+              <li><b>값 하나를 바꿔도 빌드에 45분</b><span class="detail-sub">기획 엑셀 62개는 압축 상태로 143MB였고, 가장 큰 파일은 풀면 1.17GB, 아이템 시트 하나에만 474만 셀이 있고 그 절반이 수식이었습니다. 기존 데스크톱 빌드 툴은 시트 하나만 바뀌어도 엑셀 62개를 모두 열어 서버 SQL, 클라이언트 SQLite, C#·Java 코드, XML을 전부 다시 만들었고, 한 번 빌드에 약 45분, 메모리는 최대 약 10GB를 썼습니다.</span></li>
+              <li><b>엑셀과 산출물이 어긋나는 문제</b><span class="detail-sub">기획자가 PC에서 엑셀을 고친 뒤 빌드 툴로 산출물을 만들고 SVN에 직접 커밋했습니다. 엑셀만 올라가거나 결과 파일만 따로 고쳐지면 저장소의 원본과 결과가 달라졌고, 실제로 커밋된 엑셀과 SQL의 값이 다른 테이블이 있었습니다.</span></li>
+              <li><b>직접 맡은 범위</b><span class="detail-sub">병목 측정과 대안 검토, 빌드 도구와 웹 편집 도구의 백엔드·화면 구현, 빌드·SVN 연동, 개발 서버 배포, 기존 툴과의 결과 대조, 기획자용 사용 안내 문서까지 맡았습니다. 기획자 피드백을 받아 표 편집과 커밋 화면을 계속 고쳤습니다.</span></li>
             </ul>
           </section>
           <section class="deep-block">
-            <h4>설계와 구현</h4>
+            <h4>1단계: 빌드 도구를 다시 만들기 (2026.11.26~12.01)</h4>
             <ul class="duty-detail">
-              <li><b>기존 빌드 결과 유지</b><span class="detail-sub">기존 빌드 툴의 엑셀 읽기·쓰기 로직을 재사용해 숫자 서식, 빈 셀, 줄바꿈의 해석을 맞췄습니다. 원본 엑셀을 직접 읽던 enum·XML 경로에는 웹에서 변경한 값만 전달하고, 빈 행과 편집 대상 외 값은 보존했습니다. 웹 값이 바뀌면 관련 결과를 다시 생성하도록 캐시 키에 데이터 해시를 포함했습니다.</span></li>
-              <li><b>동시 편집과 변경 이력</b><span class="detail-sub">표 편집 시 타입과 복합 키를 검증하고, 셀 단위 낙관적 잠금과 행 추가·삭제 시 테이블 버전 검사로 동시 수정의 덮어쓰기를 막았습니다. 이전 값과 새 값을 저장 단위로 기록하고, 되돌리기도 미리보기 후 동일한 검증을 거치도록 했습니다.</span></li>
-              <li><b>SVN 갱신과 커밋 판단</b><span class="detail-sub">엑셀의 SVN 커밋 시간과 웹에 마지막으로 불러온 시간을 비교해 새 원본을 반영하고 웹에서 수정한 시트에는 충돌을 표시했습니다. 파일별 변경 이유와 셀 단위 비교를 표시하고, 수동으로 수정된 산출물을 덮어쓸 수 있는 파일은 기본 커밋 선택에서 제외했습니다. 빌드·업데이트·커밋은 같은 SVN 작업본에 동시에 접근하지 않도록 제어했습니다.</span></li>
-              <li><b>대형 표와 SQL 비교</b><span class="detail-sub">약 1만 7천 행·130열 표는 변경 행만 추적하고 배열 전송과 gzip을 적용해 전송량을 18MB에서 약 2MB로 줄였습니다. 약 65MB의 SQL 비교는 파일을 한꺼번에 메모리에 올리는 방식에서 줄 단위 읽기와 테이블별 해시 비교로 바꿨습니다.</span></li>
+              <li><b>병목 측정</b><span class="detail-sub">병목은 엑셀 프로그램으로 파일을 여는 것과 매번 전체를 다시 변환하는 것이었습니다. 엑셀로 여는 시간을 자동으로 재려던 시도는 CPU를 37분 넘게 쓰고도 끝나지 않았고, 반대로 xlsx 안의 XML을 스트림으로 읽어 저장된 값만 꺼내면 가장 큰 시트도 8.5초에 읽혔습니다.</span></li>
+              <li><b>바뀐 테이블만 다시 빌드</b><span class="detail-sub">엑셀을 열지 않고 xlsx를 직접 읽어, 테이블별 해시로 바뀐 테이블만 서버 SQL·클라이언트 SQLite·코드·XML로 다시 만들게 했습니다. 바뀐 테이블만 담은 SQL도 따로 만들고, 결과는 임시 폴더에 모았다가 한 번에 교체합니다. 기획자가 쓰는 GUI와 자동화용 명령줄 실행 파일로 배포했습니다.</span></li>
+              <li><b>오류를 셀 단위로 표시</b><span class="detail-sub">키 중복, #N/A, 설정에 없는 열을 시트별·셀별로 보여 주고, 더블클릭하면 엑셀의 해당 셀로 이동합니다. 이 검사로 퀘스트 테이블의 ID 오입력(300000번대를 30000번대로 입력)이 바로 드러났습니다.</span></li>
+              <li><b>결과</b><span class="detail-sub">기존 툴로 약 45분 걸리던 빌드가 변경이 없으면 0.2초, 바뀐 테이블 1~2개는 3~5초, 전체 재빌드는 2~3분으로 줄었습니다.</span></li>
+            </ul>
+          </section>
+          <section class="deep-block">
+            <h4>2단계: 웹 편집 도구 (2026.12.01~)</h4>
+            <ul class="duty-detail">
+              <li><b>기존 빌드 결과 유지</b><span class="detail-sub">새 빌드 도구의 엑셀 읽기·쓰기 로직을 그대로 재사용해 숫자 서식, 빈 셀, 줄바꿈 해석을 맞췄습니다. 원본 엑셀을 직접 읽어 enum과 XML을 만들던 경로는 엑셀의 행 구성은 그대로 두고 값만 웹 데이터로 바꿔 넣도록 했습니다.</span></li>
+              <li><b>동시 편집과 변경 이력</b><span class="detail-sub">표 편집 시 타입과 복합 키를 검증하고, 셀 단위 낙관적 잠금과 행 추가·삭제 시 테이블 버전 검사로 동시 수정의 덮어쓰기를 막았습니다. 이전 값과 새 값을 저장 단위로 기록하고, 되돌리기도 미리보기 후 같은 검증을 거치도록 했습니다.</span></li>
+              <li><b>SVN 갱신과 커밋 판단</b><span class="detail-sub">SVN 업데이트 때 그 사이 바뀐 엑셀 시트는 웹 데이터에 다시 반영하고, 웹에서 고친 시트는 덮지 않고 충돌로 표시해 사용자가 직접 고르게 했습니다. 커밋 화면은 원본 엑셀과 결과 파일 중 SVN에 나중에 올라간 쪽을 비교해, 결과 파일을 손으로 고친 흔적이 있으면 기본 선택에서 뺍니다. 변경 파일을 종류별로 묶고 파일별 전후 비교와 커밋 메시지 초안을 채웠으며, 빌드·업데이트·커밋은 같은 SVN 작업본에 동시에 접근하지 않도록 제어했습니다.</span></li>
+              <li><b>대형 표와 SQL 비교</b><span class="detail-sub">약 1만 7천 행·130열 표는 변경 행만 추적하고 배열 전송과 gzip을 적용해 전송량을 18MB에서 약 2MB로 줄였습니다. 약 65MB의 SQL 비교는 커밋 화면에서 메모리 부족이 나자, 파일을 한꺼번에 올리는 방식에서 줄 단위 읽기와 테이블별 해시 비교로 바꿨습니다.</span></li>
+              <li><b>웹에서 수식 계산</b><span class="detail-sub">145개 시트 중 114개에 수식이 있어, 웹에서 값을 고치면 그 값을 쓰는 수식 결과가 맞지 않았습니다. Python 수식 평가기로 웹에서 수식을 다시 계산하게 했고, 내보내는 수식 셀 약 256만 개를 엑셀 저장값과 비교해 계산할 수 있는 셀은 2개를 빼고 모두 일치했습니다. 다른 통합 문서를 참조하는 약 2만 2천 개는 계산 불가로 표시합니다. 실제 엑셀에서 고친 206칸과도 비교해 199칸이 일치했고, 7칸은 계산 불가로 보고됐으며 틀린 값은 없었습니다.</span></li>
+              <li><b>없는 ID 참조 검사 (2026.12.10)</b><span class="detail-sub">라이브에서 패키지 구성품 ID가 아이템 데이터에 없어 결제 후 지급이 실패한 사고를 계기로, 게임 서버와 같은 기준의 참조 규칙 67개를 만들었습니다. 없는 ID는 빨간 칸으로 표시하고 저장·빌드 전에 확인 창을 띄웁니다. 같은 검사로 다른 테이블에서도 없는 ID 74건을 찾았습니다.</span></li>
             </ul>
           </section>
           <section class="deep-block">
             <h4>검증과 결과</h4>
             <ul class="duty-detail">
-              <li><b>기준 데이터 145개 테이블</b><span class="detail-sub">SVN 기준으로 적재한 테이블 145개를 대상으로 중간 파일 내용, 서버 SQL, 빌드 산출물을 비교해 모두 일치하는 것을 확인했습니다.</span></li>
+              <li><b>기존 툴과 145개 테이블 대조</b><span class="detail-sub">같은 입력으로 기존 빌드 툴을 실제로 실행해 비교했습니다. 서버 SQL 145개와 C#·Java 코드, XML은 바이트까지 같았고, 클라이언트 SQLite 파일은 SQLite 버전 차이로 바이트는 다르지만 내용이 같았습니다. 웹 DB에 145개 시트 17.5만 행을 적재한 뒤에도 결과가 모두 일치했습니다.</span></li>
               <li><b>enum·XML 경로 회귀 확인</b><span class="detail-sub">웹 수정이 없는 상태에서 203개 시트의 전체 생성 결과를 비교해 파일 차이가 0건임을 확인했습니다. 시험 편집 시에는 영향이 있는 파일 3개만 바뀌었습니다.</span></li>
-              <li><b>개발 환경 실사용</b><span class="detail-sub">기획자가 웹에서 수정하고 빌드한 뒤 Data와 클라이언트 저장소에 올린 첫 커밋 2건을 확인했습니다. 가장 큰 표는 약 3.5초에 열렸고, 테이블별 SQL 비교 결과가 포함된 커밋 화면은 약 0.3초에 열렸습니다.</span></li>
+              <li><b>개발 환경 실사용</b><span class="detail-sub">2026.12.02 개발 서버에서 첫 웹 커밋을 올렸고, 같은 날 기획자가 웹에서 퀘스트 데이터를 고친 뒤 직접 빌드해 커밋했습니다. 가장 큰 표는 약 3.5초에 열렸고, 테이블별 SQL 비교가 포함된 커밋 화면은 약 0.3초에 열렸습니다.</span></li>
+              <li><b>남은 과제</b><span class="detail-sub">지금은 개발 DB 전용으로 쓰고 있습니다. 글로벌 빌드의 언어별 테이블 구조에 맞추는 작업은 남아 있습니다.</span></li>
             </ul>
           </section>
         </div>
@@ -938,6 +951,7 @@
         <ul class="duty">
           <li>결제 오류 빈도 개선 (하루 4~5건에서 1~2주 1건), MySQL 5.7에서 8.0 마이그레이션 대응, Looker Studio 대시보드 구축</li>
           <li>한국, 일본, 대만, 영미권 4개 권역 서버 유지보수</li>
+          <li>퇴사 후 별도 업무(2026.11~12): 라이브 런칭 안정화, 운영툴·분석 사이트, 기획 데이터 빌드 도구</li>
         </ul>
         <div class="tags"><span>Java</span><span>MySQL</span><span>BigQuery</span><span>AWS</span><span>Looker Studio</span></div>
         <div class="proj-detail"><div class="proj-detail-inner">
@@ -948,8 +962,8 @@
               <li><b>MySQL 5.7에서 8.0으로 마이그레이션</b><span class="detail-sub">MySQL 5.7의 지원 종료에 맞춰 8.0으로 업그레이드했습니다. 기본 인증 방식(caching_sha2_password), GROUP BY의 암묵적 정렬 제거와 ONLY_FULL_GROUP_BY, rank·groups 같은 새 예약어 충돌을 찾아 소스 코드를 수정했습니다. 일본·글로벌·대만에 먼저 적용하고(2024.07) 한국은 나중에 적용했습니다(2024.11).</span></li>
               <li><b>게임 재화와 로그 대시보드 구축</b><span class="detail-sub">BigQuery와 Looker Studio를 연동해 운영팀이 게임 재화와 로그를 대시보드에서 바로 확인하도록 했습니다.</span></li>
               <li><b>새벽 장애 대응: 일본 서버 디스크 풀 다운</b><span class="detail-sub">새벽에 일본 서버가 다운돼 df 명령으로 확인하니 디스크가 가득 찬 상태였습니다. crontab으로 설정해둔 로그 정리 배치가 오작동해 로그가 과다하게 쌓인 것이 원인이었습니다. 즉시 오래된 로그 파일을 정리해 서버를 복구하고, 배치를 재점검하고 수정해 재발을 방지했습니다.</span></li>
-              <li><a href="#myhome-launch">라이브 런칭·결제 및 보상 정합성 개선 (2026.11~12, 퇴사 후 별도 업무)</a></li>
-              <li><a href="#deep-myhome-data">기획 데이터 웹 편집·빌드 도구</a></li>
+              <li><b>라이브 런칭과 운영 안정화 (2026.11~12, 퇴사 후 별도 업무)</b><span class="detail-sub">오픈 2주 전 직접 만든 봇으로 라이브 환경을 시험해, 기존 유저 3,000명 동시 플레이는 실패가 없었지만 신규 대량 가입에서는 게임 서버 CPU와 GC가 병목이라는 것을 미리 확인했습니다. 런칭 당일 동시 접속이 1시간 만에 91명에서 3,500명까지 늘었을 때 게임 서버 증설, 세션 서버 힙 조정, DB 페일오버 뒤 로그인 장애 복구를 맡았습니다. 이후 CloudWatch 알람과 Google Chat 알림, 아침 점검 자동화, 경로 스캔 IP 자동 차단을 구성했고, 새벽 5시 일일 초기화 교착과 iOS 결제 무한 로딩을 고쳤습니다. 보상 우편은 발송할 때마다 DB와 대조해 누락·중복이 없는지 확인했습니다. <a href="#myhome-launch">자세히 보기</a></span></li>
+              <li><b>기획 데이터 편집·빌드 도구 (2026.11~12, 퇴사 후 별도 업무)</b><span class="detail-sub">기존 데스크톱 빌드 툴은 기획 엑셀 62개를 매번 엑셀로 열어 전부 다시 변환해 한 번 빌드에 약 45분이 걸렸습니다. 엑셀을 열지 않고 xlsx 파일을 직접 읽어 바뀐 테이블만 다시 만드는 빌드 도구를 만들어, 변경이 없으면 0.2초, 전체 재빌드는 2~3분으로 줄였습니다. 이어서 기획자가 웹에서 표를 고치고 빌드, 변경 비교, SVN 커밋까지 할 수 있는 편집 도구를 개발 서버에 배포했고, 기존 툴과 산출물이 같다는 것을 145개 테이블로 확인했습니다. <a href="#deep-myhome-data">자세히 보기</a></span></li>
             </ul>
           </div>
           <img src="images/놀러와마이홈.png" alt="놀러와, 마이홈" class="proj-image" loading="lazy">
@@ -957,13 +971,14 @@
       </div>
 
       <div class="proj-item" id="project-ops-tools">
-        <div class="proj-title" role="button" tabindex="0" data-toggle>운영 도구와 데이터 대시보드 (전 타이틀 공통) <span class="pdate">2024.01 ~ 2026.02</span></div>
+        <div class="proj-title" role="button" tabindex="0" data-toggle>운영 도구와 데이터 대시보드 (전 타이틀 공통) <span class="pdate">2024.01 ~ 2026.02 (2년 2개월)</span></div>
         <span class="proj-chevron chev" aria-hidden="true"></span>
         <p class="proj-genre">대상: 놀러와 마이홈 4개 권역, 코코마인, 코코마인 산리오, 걸글로브, 유미의 세포들</p>
         <ul class="duty">
           <li>참여한 5개 게임 전체의 Looker Studio KPI 대시보드 직접 구축, 쿠폰 서버와 운영툴 개발</li>
+          <li>퇴사 후 별도 업무(2026.11~12): 놀러와 마이홈 운영툴 확장, 자체 분석 사이트, 알림·점검 자동화</li>
         </ul>
-        <div class="tags"><span>BigQuery</span><span>Looker Studio</span><span>ASP.NET Core Blazor</span><span>Java</span></div>
+        <div class="tags"><span>BigQuery</span><span>Looker Studio</span><span>ASP.NET Core Blazor</span><span>Java</span><span>Spring Boot</span><span>Python</span><span>Elasticsearch</span><span>CloudWatch</span></div>
         <div class="proj-detail"><div class="proj-detail-inner">
           <div class="proj-detail-text">
             <ul class="duty-detail">
@@ -971,6 +986,9 @@
               <li><b>쿠폰 서버</b><span class="detail-sub">코코마인 쿠폰 서버를 ASP.NET Core Blazor로 개발했습니다.</span></li>
               <li><b>운영툴</b><span class="detail-sub">Blazor 기반 코코마인 운영툴로 유저 정보, 우편, 공지, 푸시, 프로모션, 결제 내역, 통계, 서버 관리를 제공하고 게임 서버와 Go 서버에 원격 명령을 보낼 수 있게 했습니다. 놀러와 마이홈의 Java 운영툴도 유지보수했습니다.</span></li>
               <li><b>서버 프로세스 감시 도구</b><span class="detail-sub">서버 프로세스 목록을 설정 파일로 관리하고 웹에서 상태 확인과 실행을 할 수 있는 Blazor 기반 관리 도구를 만들었습니다.</span></li>
+              <li><b>놀러와 마이홈 운영툴 확장 (2026.11~12, 퇴사 후 별도 업무)</b><span class="detail-sub">Spring Boot 기반 운영툴에 FCM 푸시 발송(예약·취소, 아이템 첨부 우편), CSV 파일로 하는 우편 일괄 발송, 인벤토리·옷장 CSV 내보내기, 지급 전 미리보기와 칸 초과 경고가 있는 일괄 지급, 닉네임과 플레이어 ID 일괄 변환을 추가했습니다. 약 1만 6천 개 아이템을 목록에서 골라야 해 느리던 우편 화면은 자동완성과 ID 직접 입력으로 바꿨고, 이용자 로그 조회는 종류 다중 선택, 재화별 증감 합산, 사유 분류 패널로 개편했습니다. 메뉴를 13개 그룹으로 재편하고 권한 변경이 재시작 없이 반영되게 했습니다. 점검 중 접속한 유저를 내보내고, 앱이 자동으로 다시 접속하면 또 내보내며 광장 채팅에서도 바로 빼는 기능을 만들어 실제 점검에서 동작을 확인했습니다.</span></li>
+              <li><b>자체 분석 사이트 (2026.12, 퇴사 후 별도 업무)</b><span class="detail-sub">게임 로그(Elasticsearch)를 하루 단위로 읽기 전용 집계하는 Python 배치를 만들고, 결과를 별도 MySQL에 쌓아 웹 화면으로 보여 주는 분석 사이트를 런칭 1주 뒤 열었습니다. 로그 서버에 부담을 주지 않도록 5,000건씩 쉬어 가며 읽고, 매일 아직 집계되지 않은 날짜를 다시 확인한 뒤 백업까지 합니다. 재화 유통, 매출 지표(ARPDAU, PUR, NPU, ARPPU), D1~D90 리텐션, 가입일별 구매 전환, 이탈·복귀, 깜짝머신 등 콘텐츠별 화면과 블럭별 엑셀 내보내기를 제공합니다. 운영팀이 구글 시트로 관리하던 매출·이용자 지표 표를 일·주·월 단위로 재현했고, 악용 계정을 통계에서 빼는 기능과 마스터·운영자·일반 권한을 넣었습니다.</span></li>
+              <li><b>알림·점검 자동화 (2026.11~12, 퇴사 후 별도 업무)</b><span class="detail-sub">디스크, 게임 서버 상태, 세션 서버 Full GC, DB CPU와 연결 수, ALB 5xx와 요청 급증 등을 CloudWatch 알람으로 정의하고 경고·심각 단계로 나눠 Google Chat에 알리게 했습니다. 알람 설명에는 조치 절차를 넣었고, 장애 알림은 Notion 장애 기록에 자동으로 남깁니다. ALB 접속 로그에서 경로를 훑는 IP를 찾아 24시간 차단하는 기능, 서버 중지·재시작·jar 교체를 명령 하나로 하는 운영 스크립트, 평일 아침 점검 결과를 요약해 보고하는 스크립트도 만들었습니다.</span></li>
             </ul>
           </div>
         </div></div>
